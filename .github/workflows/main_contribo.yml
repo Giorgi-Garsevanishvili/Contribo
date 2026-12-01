@@ -33,6 +33,28 @@ jobs:
           npm run build --if-present
           npm run test --if-present
 
+      - name: Diagnose Next.js installation
+        run: |
+          echo "=== Before artifact upload ==="
+
+          ls -la node_modules/.bin/next || true
+          echo "Symlink target:"
+          readlink node_modules/.bin/next || true
+
+          if [ -e node_modules/.bin/next ]; then
+            echo "Next executable exists"
+          else
+            echo "Next executable is missing or broken"
+          fi
+
+          if [ -f node_modules/next/dist/bin/next ]; then
+            echo "Next package executable exists"
+          else
+            echo "Next package executable is missing"
+          fi
+
+          node node_modules/next/dist/bin/next --version
+
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
         with:
