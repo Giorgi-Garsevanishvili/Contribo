@@ -22,7 +22,7 @@ const authConfig: NextAuthConfig = {
   ],
   session: {
     strategy: "jwt",
-    maxAge: 20 * 60, // 5 minutes
+    maxAge: 20 * 60,
   },
   cookies: {
     sessionToken: {
@@ -61,7 +61,7 @@ const authConfig: NextAuthConfig = {
       ]);
     },
 
-    async linkAccount({ user, account }) {
+    async linkAccount({ account }) {
       console.log(`Linking account: ${account.provider}`);
     },
   },

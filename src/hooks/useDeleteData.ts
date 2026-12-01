@@ -6,7 +6,7 @@ import { signOut } from "next-auth/react";
 import { getClientErrorMessage } from "@/lib/errors/clientErrors";
 import { responseLogOut } from "@/lib/ResponseLogOut";
 
-export function useDeleteData<T>(
+export function useDeleteData(
   url: string,
   title: string,
   value: string,

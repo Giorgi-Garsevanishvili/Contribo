@@ -25,8 +25,12 @@ export const PUT = async (_req: NextRequest, context: Context) => {
     const data = await prisma.$transaction(async (tx) => {
       const user = await tx.allowedUser.findFirst({ where: { id: id } });
 
+      if (!user) {
+        throw new TransactionError("User not found", 404);
+      }
+
       const isQirvexAdmin = await prisma.userRole.findFirst({
-        where: { userId: user?.id!, role: { name: "QIRVEX" } },
+        where: { userId: user.id!, role: { name: "QIRVEX" } },
       });
 
       const currentUserIsQirvex = thisUser.user.roles.some(

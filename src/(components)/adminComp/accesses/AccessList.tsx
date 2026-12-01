@@ -64,10 +64,7 @@ function AccessList() {
   const [openCreation, setOpenCreation] = useState(false);
   const updateSession = useSession();
 
-  const { data: roles, isLoadingFetch } =
-    useFetchData<RoleData>("/api/admin/roles");
-
-  const [filterOn, setFilterOn] = useState(false);
+  const { data: roles } = useFetchData<RoleData>("/api/admin/roles");
 
   const paginatedUrl = useMemo(() => {
     const searchParams = new URLSearchParams();
@@ -77,11 +74,10 @@ function AccessList() {
       searchParams.append("search", searchQuery);
     }
 
-    const hasFilter = searchQuery.length >= 3 && searchQuery;
-    setFilterOn(!!hasFilter);
-
     return `/api/admin/allowedUsers?${searchParams.toString()}`;
   }, [limit, currentPage, searchQuery]);
+
+  const filterOn = Boolean(searchQuery.length >= 3 && searchQuery);
 
   const { data, isLoading, pagination, refetch } = usePaginatedData<Data[]>(
     paginatedUrl,

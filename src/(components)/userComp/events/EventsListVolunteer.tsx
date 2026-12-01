@@ -7,7 +7,6 @@ import QueryFilter, {
 import { RiRefreshLine } from "react-icons/ri";
 import LoadingCard from "@/(components)/generalComp/LoadingCard";
 import EventsListCardVolunteer from "./EventListCardVolunteer";
-import { auth } from "@/lib/auth";
 import { useSession } from "next-auth/react";
 
 type EventDataType = {
@@ -61,7 +60,6 @@ function EventsListVolunteer() {
   const [limit, setLimit] = useState(10);
   const [statusFilter, setStatusFilter] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
-  const [filterOn, setFilterOn] = useState(false);
   const [fromDateFilter, setFromDateFilter] = useState("");
   const [tillDateFilter, setTillDateFilter] = useState("");
   const [assigneeFilter, setAssigneeFilter] = useState("");
@@ -87,14 +85,6 @@ function EventsListVolunteer() {
       searchParams.append("search", searchQuery);
     }
 
-    const hasFilter =
-      fromDateFilter ||
-      tillDateFilter ||
-      statusFilter ||
-      assigneeFilter ||
-      (searchQuery.length >= 3 && searchQuery);
-    setFilterOn(!!hasFilter);
-
     return `/api/user/events?${searchParams.toString()}`;
   }, [
     limit,
@@ -105,6 +95,14 @@ function EventsListVolunteer() {
     tillDateFilter,
     assigneeFilter,
   ]);
+
+  const filterOn = Boolean(
+    fromDateFilter ||
+    tillDateFilter ||
+    statusFilter ||
+    assigneeFilter ||
+    (searchQuery.length >= 3 && searchQuery),
+  );
 
   const {
     data,

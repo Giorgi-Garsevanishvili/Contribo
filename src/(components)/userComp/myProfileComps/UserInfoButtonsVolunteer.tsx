@@ -1,6 +1,6 @@
 "use client";
 import usePaginatedData from "@/hooks/usePaginatedData";
-import { useParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { IconType } from "react-icons/lib";
 
 type Data = {

@@ -10,7 +10,7 @@ import UserSmallDisplay from "@/(components)/adminComp/users/UserSmallDisplay";
 import AvailabilityDisplayVolunteer from "./AvailabilityDisplayVolunteer";
 import usePaginatedData from "@/hooks/usePaginatedData";
 import { AssignmentStatus } from "@/generated/enums";
-import { use, useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useCompAlert } from "@/hooks/useCompAlert";
 import axios from "axios";
 import { getClientErrorMessage } from "@/lib/errors/clientErrors";

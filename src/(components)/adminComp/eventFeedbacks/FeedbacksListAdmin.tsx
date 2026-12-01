@@ -43,7 +43,6 @@ function FeedbacksListAdmin({ fetchUrl }: { fetchUrl: string }) {
   const [statusFilter, setStatusFilter] = useState("");
   const [typeFilter, setTypeFilter] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
-  const [filterOn, setFilterOn] = useState(false);
   const paginatedUrl = useMemo(() => {
     const searchParams = new URLSearchParams();
     searchParams.append("page", currentPage.toString());
@@ -54,12 +53,12 @@ function FeedbacksListAdmin({ fetchUrl }: { fetchUrl: string }) {
       searchParams.append("search", searchQuery);
     }
 
-    const hasFilter =
-      statusFilter || typeFilter || (searchQuery.length >= 3 && searchQuery);
-    setFilterOn(!!hasFilter);
-
     return `${fetchUrl}?${searchParams.toString()}`;
   }, [fetchUrl, currentPage, limit, statusFilter, typeFilter, searchQuery]);
+
+  const filterOn = Boolean(
+    statusFilter || typeFilter || (searchQuery.length >= 3 && searchQuery),
+  );
 
   const clearFilter = () => {
     handleSearchQuery("");

@@ -72,7 +72,7 @@ function SingleAccessInfo({ id }: { id: ParamValue }) {
     if (fetchError === true) {
       router.push("/admin/accesses");
     }
-  }, [fetchError]);
+  }, [fetchError, router]);
 
   return (
     <div

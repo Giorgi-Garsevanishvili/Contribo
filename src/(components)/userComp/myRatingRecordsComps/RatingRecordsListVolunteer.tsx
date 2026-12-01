@@ -4,7 +4,6 @@ import { IoIosCloseCircle } from "react-icons/io";
 import usePaginatedData from "@/hooks/usePaginatedData";
 import Pagination from "@/(components)/generalComp/Pagination";
 import QueryFilter from "@/(components)/generalComp/QueryFilter";
-import { useParams } from "next/navigation";
 import { ImSpinner9 } from "react-icons/im";
 import RatingCardVolunteer from "./RatingCardVolunteer";
 
@@ -21,14 +20,6 @@ type Data = {
   user: { name: string } | null;
   value: number;
 };
-
-type DataType = {
-  createdAt: string;
-  id: string;
-  name: string;
-  type: string;
-  updatedAt: string;
-}[];
 
 export const RATING_ACTION_COLORS = {
   DECREASE: {
@@ -53,7 +44,6 @@ function RatingRecordsListVolunteer({ fetchUrl }: { fetchUrl: string }) {
   const [limit, setLimit] = useState(10);
   const [actionFilter, setActionFilter] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
-  const [filterOn, setFilterOn] = useState(false);
   const paginatedUrl = useMemo(() => {
     const params = new URLSearchParams();
     params.append("page", currentPage.toString());
@@ -62,8 +52,6 @@ function RatingRecordsListVolunteer({ fetchUrl }: { fetchUrl: string }) {
     if (searchQuery.length >= 3) {
       params.append("search", searchQuery);
     }
-    const hasFilter = actionFilter || (searchQuery.length >= 3 && searchQuery);
-    setFilterOn(!!hasFilter);
 
     return `${fetchUrl}?${params.toString()}`;
   }, [fetchUrl, currentPage, limit, actionFilter, searchQuery]);
@@ -73,10 +61,13 @@ function RatingRecordsListVolunteer({ fetchUrl }: { fetchUrl: string }) {
     handleActionFilterChange("");
   };
 
+  const filterOn = Boolean(
+    actionFilter || (searchQuery.length >= 3 && searchQuery),
+  );
+
   const {
     data,
     isLoading: isLoadingFetch,
-    refetch,
     pagination,
   } = usePaginatedData<Data[]>(paginatedUrl, []);
 

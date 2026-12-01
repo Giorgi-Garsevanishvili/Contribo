@@ -29,8 +29,6 @@ function JoinRequestsList() {
   const [limit, setLimit] = useState(5);
   const [statusFilter, setStatusFilter] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
-  const [filterOn, setFilterOn] = useState(false);
-
   const paginatedUrl = useMemo(() => {
     const searchParams = new URLSearchParams();
     searchParams.append("page", currentPage.toString());
@@ -40,11 +38,12 @@ function JoinRequestsList() {
       searchParams.append("search", searchQuery);
     }
 
-    const hasFilter = statusFilter || (searchQuery.length >= 3 && searchQuery);
-    setFilterOn(!!hasFilter);
-
     return `/api/admin/joinRequests?${searchParams.toString()}`;
   }, [limit, currentPage, searchQuery, statusFilter]);
+
+  const filterOn = Boolean(
+    statusFilter || (searchQuery.length >= 3 && searchQuery),
+  );
 
   const {
     data,

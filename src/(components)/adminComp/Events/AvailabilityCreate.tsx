@@ -1,58 +1,13 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import DeleteButtonAdmin from "../users/DeleteButtonAdmin";
+import React, { useRef, useState } from "react";
 import { FaPencil } from "react-icons/fa6";
-import { AssignmentStatus, GTypes } from "@/generated/enums";
+import { GTypes } from "@/generated/enums";
 import axios from "axios";
 import { useCompAlert } from "@/hooks/useCompAlert";
 import { getClientErrorMessage } from "@/lib/errors/clientErrors";
 import { Loader } from "lucide-react";
-import { IoIosTime } from "react-icons/io";
 import { IoRocket } from "react-icons/io5";
-
-interface AvailabilityData {
-  totalCapacity: number;
-  activeCount: number;
-  available: number;
-  role: {
-    name: string;
-  };
-  event: {
-    name: string;
-    finalizedAt: Date | null;
-    region: {
-      name: string;
-    } | null;
-  };
-  CreatedBy: {
-    name: string | null;
-  } | null;
-  updatedBy: {
-    name: string | null;
-  } | null;
-  availabilityEntries: {
-    user: {
-      name: string | null;
-    };
-    status: AssignmentStatus;
-  }[];
-  _count: {
-    availabilityEntries: number;
-  };
-  ratingScore: number;
-  roleId: string;
-  totalSlots: number;
-  published: boolean;
-  validFrom: Date | null;
-  validTo: Date | null;
-  eventId: string;
-  id: string;
-  createdById: string | null;
-  updatedById: string | null;
-  createdAt: Date;
-  updatedAt: Date | null;
-}
 
 interface RolesData {
   type: GTypes;

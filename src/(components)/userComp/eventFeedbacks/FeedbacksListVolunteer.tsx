@@ -42,7 +42,6 @@ function FeedbacksListVolunteer({ fetchUrl }: { fetchUrl: string }) {
   const [statusFilter, setStatusFilter] = useState("");
   const [typeFilter, setTypeFilter] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
-  const [filterOn, setFilterOn] = useState(false);
   const paginatedUrl = useMemo(() => {
     const searchParams = new URLSearchParams();
     searchParams.append("page", currentPage.toString());
@@ -53,12 +52,12 @@ function FeedbacksListVolunteer({ fetchUrl }: { fetchUrl: string }) {
       searchParams.append("search", searchQuery);
     }
 
-    const hasFilter =
-      statusFilter || typeFilter || (searchQuery.length >= 3 && searchQuery);
-    setFilterOn(!!hasFilter);
-
     return `${fetchUrl}?${searchParams.toString()}`;
   }, [fetchUrl, currentPage, limit, statusFilter, typeFilter, searchQuery]);
+
+  const filterOn = Boolean(
+    statusFilter || typeFilter || (searchQuery.length >= 3 && searchQuery),
+  );
 
   const clearFilter = () => {
     handleSearchQuery("");
@@ -111,7 +110,6 @@ function FeedbacksListVolunteer({ fetchUrl }: { fetchUrl: string }) {
   }, [data]);
 
   return (
-    
     <div
       className={`flex-col w-full md:w-[80%] flex items-center relative justify-center mt-4 shadow-sm bg-gray-700/70 m-2  rounded-lg p-1.5 select-none`}
     >

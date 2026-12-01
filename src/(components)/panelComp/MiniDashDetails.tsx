@@ -192,8 +192,12 @@ function MiniDashDetails<
   };
 
   useEffect(() => {
-    fetchData(id);
-  }, [id, axiosGet, fetchData]);
+    const timeoutId = setTimeout(() => {
+      void fetchData(id);
+    }, 0);
+
+    return () => clearTimeout(timeoutId);
+  }, [id, fetchData]);
 
   return (
     <div className="flex flex-col items-center m-0.5 justify-center">

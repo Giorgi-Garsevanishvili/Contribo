@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 function BrandMark() {
-  const versionInfo = process.env.VERSION_TEXT;
   return (
     <Link target="_blank" className="dev-link" href="https://qirvex.dev/">
       <div className="flex grow m-4 items-center justify-center flex-col">

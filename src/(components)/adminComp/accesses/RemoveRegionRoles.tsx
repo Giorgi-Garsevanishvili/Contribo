@@ -9,37 +9,36 @@ import { FaPersonWalkingLuggage } from "react-icons/fa6";
 import { ImSpinner9 } from "react-icons/im";
 
 type Data = {
-    user: {
-        image: string | null;
-        name: string | null;
-        memberStatusLogs: {
-            status: {
-                name: string;
-            } | null;
-        }[];
-    } | null;
-    id: string;
-    createdBy: {
-        name: string | null;
-    } | null;
-    createdAt: string;
-    updatedBy: {
-        name: string | null;
-    } | null;
-    updatedAt: string | null;
-    email: string;
-    roles: {
-        role: {
-            name: string;
-        };
-        roleId: string;
-    }[];
-    regionId: string | null;
-    region: {
+  user: {
+    image: string | null;
+    name: string | null;
+    memberStatusLogs: {
+      status: {
         name: string;
-    } | null;
-}
-
+      } | null;
+    }[];
+  } | null;
+  id: string;
+  createdBy: {
+    name: string | null;
+  } | null;
+  createdAt: string;
+  updatedBy: {
+    name: string | null;
+  } | null;
+  updatedAt: string | null;
+  email: string;
+  roles: {
+    role: {
+      name: string;
+    };
+    roleId: string;
+  }[];
+  regionId: string | null;
+  region: {
+    name: string;
+  } | null;
+};
 
 function RemoveRegionRoles({
   allowedUserId,
@@ -79,7 +78,9 @@ function RemoveRegionRoles({
       });
 
       const updatedSession = await update();
-      if (updatedSession?.user.roles?.includes("RESTRICT")) {
+      const roles = updatedSession?.user?.roles;
+
+      if (Array.isArray(roles) && roles.includes("RESTRICT")) {
         triggerCompAlertRef.current({
           message: "Your Access Restricted",
           type: "warning",
@@ -90,9 +91,7 @@ function RemoveRegionRoles({
         }, 6000);
       }
 
-      const admin = updatedSession?.user.roles?.includes("ADMIN");
-
-      if (!admin) {
+      if (Array.isArray(roles) && !roles.includes("ADMIN")) {
         triggerCompAlertRef.current({
           message: "Your Admin Access Revoked",
           type: "warning",
@@ -104,7 +103,7 @@ function RemoveRegionRoles({
       }
       refetch();
     } catch (error) {
-      const message = getClientErrorMessage(error);      
+      const message = getClientErrorMessage(error);
       return triggerCompAlertRef.current({
         message: `${message}`,
         type: "error",

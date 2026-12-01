@@ -8,7 +8,6 @@ import { useModal } from "../../../../context/ModalContext";
 import { TbPencilOff, TbUserCheck, TbUserSearch } from "react-icons/tb";
 import { Loader } from "lucide-react";
 import { useRef, useState } from "react";
-import EventCreateModal from "./EventCreateModal";
 import EventUpdate from "./EventUpdate";
 import { BiSolidDetail } from "react-icons/bi";
 import StatusDisplay from "@/(components)/generalComp/StatusDisplay";
@@ -237,7 +236,9 @@ function EventDetails({
                 {event.rating ? (
                   <div className="flex items-start flex-row justify-between gap-2">
                     <h2 className="font-bold text-green-300">Rated:</h2>
-                    <h5 className="truncate text-gray-200">{event.rating.toFixed(2)}</h5>
+                    <h5 className="truncate text-gray-200">
+                      {event.rating.toFixed(2)}
+                    </h5>
                   </div>
                 ) : (
                   "Not Rated"

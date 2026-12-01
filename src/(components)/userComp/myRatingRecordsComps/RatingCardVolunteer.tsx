@@ -1,8 +1,6 @@
 import { FaAngleDown } from "react-icons/fa";
 import { FaAngleUp } from "react-icons/fa";
 
-import { TbPencil, TbPencilCancel } from "react-icons/tb";
-
 type Data = {
   id: string;
   action: "INCREASE" | "DECREASE";
@@ -16,14 +14,6 @@ type Data = {
   user: { name: string } | null;
   value: number;
 };
-
-type DataType = {
-  createdAt: string;
-  id: string;
-  name: string;
-  type: string;
-  updatedAt: string;
-}[];
 
 export const RATING_ACTION_COLORS = {
   DECREASE: {
@@ -42,12 +32,10 @@ function RatingCardVolunteer({
   item,
   isOpenId,
   setIsOpenId,
- 
 }: {
   item: Data;
   isOpenId: string;
   setIsOpenId: (id: string) => void;
-  
 }) {
   const actionKey = item.action as keyof typeof RATING_ACTION_COLORS;
   const actionColors = RATING_ACTION_COLORS[actionKey];
@@ -58,9 +46,7 @@ function RatingCardVolunteer({
       key={item.id}
     >
       <button
-        onClick={() => (
-          setIsOpenId(isOpenId !== item.id ? item.id : "")
-        )}
+        onClick={() => setIsOpenId(isOpenId !== item.id ? item.id : "")}
         className={`flex lg:flex-row  flex-col px-5 py-1.5 md:text-sm text-xs btn justify-between transition-all duration-300 w-full m-0 ${actionColors ? `${actionColors.shadow} ${actionColors.bg}` : ""} border shadow-lg mb-2`}
       >
         <h3>

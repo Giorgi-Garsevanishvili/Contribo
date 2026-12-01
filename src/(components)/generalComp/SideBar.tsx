@@ -3,7 +3,6 @@ import packageJson from "../../../package.json";
 import { SiGooglesearchconsole } from "react-icons/si";
 import { FaUser } from "react-icons/fa";
 import SignOut from "../authComp/sign-out";
-import { auth } from "@/lib/auth";
 import Image from "next/image";
 import { FaStar } from "react-icons/fa";
 import { IoSettingsSharp } from "react-icons/io5";

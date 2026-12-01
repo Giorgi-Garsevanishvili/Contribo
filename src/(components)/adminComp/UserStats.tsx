@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { GiHeartInside } from "react-icons/gi";
 import { useRouter } from "next/navigation";
 import { useFetchData } from "@/hooks/useDataFetch";
@@ -19,31 +19,24 @@ type Data = {
 
 function UserStats() {
   const [hover, setHover] = useState(false);
-  const [statusStats, setStatusStats] = useState<Record<string, number>>({});
 
   const router = useRouter();
 
   const { data, isLoadingFetch } = useFetchData<Data[]>("/api/admin/users", []);
 
-  const setMemberStatusValues = (value: Data[]) => {
-    const stats = value.reduce<Record<string, number>>((acc, user) => {
+  const statusStats = (data ?? []).reduce<Record<string, number>>(
+    (acc, user) => {
       user.memberStatusLogs.forEach((log) => {
         const statusName = log.status?.name;
         if (!statusName) return;
 
         acc[statusName] = (acc[statusName] || 0) + 1;
       });
+
       return acc;
-    }, {});
-
-    setStatusStats(stats);
-  };
-
-  useEffect(() => {
-    if (data) {
-      setMemberStatusValues(data);
-    }
-  }, [data]);
+    },
+    {},
+  );
 
   return (
     <button

@@ -43,9 +43,10 @@ function RegionJoinRequestCardVolunteer({
   const session = useSession();
   const { ask } = useConfirmTab();
 
-  const { data: regions, isLoading: regionsLoading } = usePaginatedData<
-    RegionData[]
-  >("/api/user/regions", []);
+  const { data: regions } = usePaginatedData<RegionData[]>(
+    "/api/user/regions",
+    [],
+  );
   const {
     data: joinRequests,
     isLoading: requestsLoading,

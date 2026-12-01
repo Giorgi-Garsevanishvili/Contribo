@@ -3,9 +3,6 @@ import { handleError } from "@/lib/errors/handleErrors";
 import { requireRole } from "@/lib/serverAuth";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { UserUpdateInput } from "@/lib/zod";
-import { Context } from "@/types/general-types";
-import { Prisma } from "@/generated/client";
 
 export const GET = async (_req: NextRequest) => {
   try {

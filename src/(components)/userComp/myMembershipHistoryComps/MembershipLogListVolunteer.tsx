@@ -1,6 +1,5 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import usePaginatedData from "@/hooks/usePaginatedData";
-import { useParams } from "next/navigation";
 import { ImSpinner9 } from "react-icons/im";
 import MembershipCardVolunteer from "./MembershipCardVolunteer";
 
