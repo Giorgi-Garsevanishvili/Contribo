@@ -81,11 +81,7 @@ function EventInfoModal({
     null,
     null,
   );
-  const {
-    data: feedbacks,
-    isLoading: isLoadingFeedback,
-    refetch: refetchFeedbacks,
-  } = usePaginatedData<FeedbackDataType[] | null>(
+  const { data: feedbacks } = usePaginatedData<FeedbackDataType[] | null>(
     `/api/admin/events/${event.id}/eventFeedbacks`,
     null,
     null,
@@ -93,7 +89,7 @@ function EventInfoModal({
 
   useEffect(() => {
     parentFetch();
-  }, [refetch]);
+  }, [refetch, parentFetch]);
 
   return (
     <div className="flex m-2 flex-col h-fit w-full items-start justify-between gap-4 p-2">

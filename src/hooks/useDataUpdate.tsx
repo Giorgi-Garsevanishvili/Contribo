@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useCompAlert } from "./useCompAlert";
 import axios from "axios";
 import { useSession } from "next-auth/react";
@@ -6,7 +6,11 @@ import { redirect } from "next/navigation";
 import { getClientErrorMessage } from "@/lib/errors/clientErrors";
 import { responseLogOut } from "@/lib/ResponseLogOut";
 
-export function useUpdateData(url: string, data: {}, fetchAction: () => void) {
+export function useUpdateData<T extends object>(
+  url: string,
+  data: T,
+  fetchAction: () => void,
+) {
   const [success, setSuccess] = useState(false);
   const [isLoadingUpdate, setIsLoadingUpdate] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -14,7 +18,7 @@ export function useUpdateData(url: string, data: {}, fetchAction: () => void) {
   const triggerCompAlertRef = useRef(triggerCompAlert);
   const { update } = useSession();
 
-  const triggerUpdateData = async () => {
+  const triggerUpdateData = useCallback(async () => {
     try {
       if (url === "") {
         triggerCompAlertRef.current({
@@ -38,7 +42,9 @@ export function useUpdateData(url: string, data: {}, fetchAction: () => void) {
       });
 
       const updatedSession = await update();
-      if (updatedSession?.user.roles?.includes("RESTRICT")) {
+      const roles = updatedSession?.user?.roles;
+
+      if (Array.isArray(roles) && roles.includes("RESTRICT")) {
         triggerCompAlertRef.current({
           message: "Your Access Restricted",
           type: "warning",
@@ -49,9 +55,7 @@ export function useUpdateData(url: string, data: {}, fetchAction: () => void) {
         }, 6000);
       }
 
-      const admin = updatedSession?.user.roles?.includes("ADMIN");
-
-      if (!admin) {
+      if (Array.isArray(roles) && !roles.includes("ADMIN")) {
         triggerCompAlertRef.current({
           message: "Your Admin Access Revoked",
           type: "warning",
@@ -78,7 +82,7 @@ export function useUpdateData(url: string, data: {}, fetchAction: () => void) {
     } finally {
       setIsLoadingUpdate(false);
     }
-  };
+  }, [url, data, fetchAction, update]);
 
   return { triggerUpdateData, isLoadingUpdate, error, success };
 }

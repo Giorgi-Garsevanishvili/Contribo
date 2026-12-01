@@ -1,5 +1,5 @@
 import axios from "axios";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useCompAlert } from "./useCompAlert";
 import { getClientErrorMessage } from "@/lib/errors/clientErrors";
 import { responseLogOut } from "@/lib/ResponseLogOut";
@@ -121,9 +121,9 @@ function usePaginatedData<T>(
         abortControllerRef.current.abort();
       }
     };
-  }, [url, dependencies]);
+  }, [url, dependencies, stopFetch]);
 
-  const refetch = async () => {
+  const refetch = useCallback(async () => {
     try {
       if (!url) return;
 
@@ -134,14 +134,19 @@ function usePaginatedData<T>(
       abortControllerRef.current = new AbortController();
       setIsLoading(true);
       setError(false);
+
       const response = await axios.get(url, {
         signal: abortControllerRef.current.signal,
       });
+
       const responseData = response.data?.records || response.data;
+
       setData(responseData.data || responseData);
+
       if (responseData.pagination) {
         setPagination(responseData.pagination);
       }
+
       if (responseData.counts) {
         setCounts(responseData.counts);
       }
@@ -153,25 +158,27 @@ function usePaginatedData<T>(
       if (responseData.eventFeedbacks) {
         setEventFeedbacks(responseData.eventFeedbacks);
       }
+
       setIsLoading(false);
     } catch (error) {
-      setError(true);
       if (error instanceof Error && error.name === "CanceledError") {
-        setIsLoading(true);
         return;
       }
+
+      setError(true);
+
       const message = getClientErrorMessage(error);
 
       triggerCompAlertRef.current({
-        message: `${message}`,
+        message,
         type: "error",
         isOpened: true,
       });
 
-      responseLogOut({ message: message });
+      responseLogOut({ message });
       setIsLoading(false);
     }
-  };
+  }, [url]);
 
   return {
     data,

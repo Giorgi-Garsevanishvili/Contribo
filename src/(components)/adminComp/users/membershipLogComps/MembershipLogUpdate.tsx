@@ -1,5 +1,5 @@
 import { useUpdateData } from "@/hooks/useDataUpdate";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ImSpinner9 } from "react-icons/im";
 
 export const CaseUpdateObj = {
@@ -18,27 +18,18 @@ function MembershipUpdate({
   ended: boolean;
 }) {
   const [updateData, setUpdateData] = useState(CaseUpdateObj);
-  const [validatedData, setValidatedData] = useState({});
+
+  const validatedData: Partial<typeof CaseUpdateObj> = Object.fromEntries(
+    Object.entries(updateData).filter(([key, value]) =>
+      key === "ended" ? value === true : value !== "",
+    ),
+  );
 
   const { triggerUpdateData, isLoadingUpdate } = useUpdateData(
     `/api/admin/memberStatusLog/${id}`,
     validatedData,
     refetch,
   );
-
-  useEffect(() => {
-    const validated = Object.entries(updateData).reduce(
-      (acc, [key, value]) => {
-        if (value !== "" && value !== false) {
-          acc[key] = value;
-        }
-        return acc;
-      },
-      {} as Record<string, string | boolean>,
-    );
-
-    setValidatedData(validated);
-  }, [updateData]);
 
   return (
     <div
@@ -123,8 +114,7 @@ function MembershipUpdate({
 
             <button
               disabled={
-                isLoadingUpdate ||
-                Object.values(validatedData).every((val) => val === "")
+                isLoadingUpdate || Object.keys(validatedData).length === 0
               }
               type="submit"
               className={`btn w-full m-0 mt-1 bg-green-900 text-white`}

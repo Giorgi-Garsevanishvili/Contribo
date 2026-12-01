@@ -48,15 +48,17 @@ function UsersList() {
   const [searchQuery, setSearchQuery] = useState("");
   const updateSession = useSession();
 
-  const { data: roles, isLoadingFetch: isLoadingFetchRoles } =
-    useFetchData<RoleRegionMembershipDataType>(`/api/admin/roles`, []);
-  const { data: membership, isLoadingFetch: isLoadingFetchMembership } =
-    useFetchData<RoleRegionMembershipDataType>(`/api/admin/memberStatus`, []);
+  const { data: roles } = useFetchData<RoleRegionMembershipDataType>(
+    `/api/admin/roles`,
+    [],
+  );
+  const { data: membership } = useFetchData<RoleRegionMembershipDataType>(
+    `/api/admin/memberStatus`,
+    [],
+  );
 
   const [roleFilter, setRoleFilter] = useState("");
   const [membershipFilter, setMembershipFilter] = useState("");
-
-  const [filterOn, setFilterOn] = useState(false);
 
   const paginatedUrl = useMemo(() => {
     const searchParams = new URLSearchParams();
@@ -68,18 +70,16 @@ function UsersList() {
       searchParams.append("search", searchQuery);
     }
 
-    const hasFilter =
-      membershipFilter ||
-      roleFilter ||
-      (searchQuery.length >= 3 && searchQuery);
-    setFilterOn(!!hasFilter);
-
     return `/api/admin/users?${searchParams.toString()}`;
   }, [limit, currentPage, searchQuery, roleFilter, membershipFilter]);
 
   const { data, isLoading, pagination, refetch } = usePaginatedData<Data[]>(
     paginatedUrl,
     [],
+  );
+
+  const filterOn = Boolean(
+    membershipFilter || roleFilter || (searchQuery.length >= 3 && searchQuery),
   );
 
   const clearFilter = () => {

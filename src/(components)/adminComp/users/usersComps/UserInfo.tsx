@@ -1,8 +1,7 @@
 "use client";
 import Image from "next/image";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { IoMdArrowRoundBack } from "react-icons/io";
 import { FaUser } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { IoTime } from "react-icons/io5";
@@ -98,9 +97,10 @@ function UserInfo({
   const [openUpdate, setOpenUpdate] = useState(false);
   const [openUserUpdate, setOpenUserUpdate] = useState(false);
 
-  const { data, isLoadingFetch, refetch, success } = useFetchData<Data>(
+  const { data, isLoadingFetch, refetch } = useFetchData<Data>(
     `/api/admin/users/${id}`,
     [],
+    () => setOpenUserUpdate(false),
   );
   const { deleteData: DeleteSoft, isLoadingDelete: softdeleteLoading } =
     useDeleteData(
@@ -121,12 +121,8 @@ function UserInfo({
     );
 
   useEffect(() => {
-    setOpenUserUpdate(false);
-  }, [success]);
-
-  useEffect(() => {
     refetch();
-  }, [refetchKey]);
+  }, [refetchKey, refetch]);
 
   const getHighResImage = (url: string) => {
     if (url.includes("googleusercontent.com")) {
@@ -187,7 +183,9 @@ function UserInfo({
                     </h2>
                     <div className="flex items-center">
                       <FaClockRotateLeft className="mr-2" size={22} />
-                      <strong className="mr-2 shrink-0">Last Log In:</strong>{" "}
+                      <strong className="mr-2 shrink-0">
+                        Last Log In:
+                      </strong>{" "}
                       <h2 className="truncate">
                         {new Date(data.lastLoginAt).toLocaleTimeString(
                           "us-US",
@@ -203,7 +201,9 @@ function UserInfo({
                     </div>
                     <div className="flex items-center">
                       <HiWrenchScrewdriver className="mr-2" size={22} />
-                      <strong className="mr-2 shrink-0">Last Update:</strong>{" "}
+                      <strong className="mr-2 shrink-0">
+                        Last Update:
+                      </strong>{" "}
                       <h2 className="truncate">
                         {new Date(data.updatedAt).toLocaleTimeString("us-US", {
                           year: "numeric",

@@ -1,5 +1,5 @@
 import { useUpdateData } from "@/hooks/useDataUpdate";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ImSpinner9 } from "react-icons/im";
 
 export const CaseUpdateObj = {
@@ -18,27 +18,18 @@ function PositionUpdate({
   ended: boolean;
 }) {
   const [updateData, setUpdateData] = useState(CaseUpdateObj);
-  const [validatedData, setValidatedData] = useState({});
+
+  const validatedData: Partial<typeof CaseUpdateObj> = Object.fromEntries(
+    Object.entries(updateData).filter(([key, value]) =>
+      key === "ended" ? value === true : value !== "",
+    ),
+  );
 
   const { triggerUpdateData, isLoadingUpdate } = useUpdateData(
     `/api/admin/positionHistory/${id}`,
     validatedData,
     refetch,
   );
-
-  useEffect(() => {
-    const validated = Object.entries(updateData).reduce(
-      (acc, [key, value]) => {
-        if (value !== "" && value !== false) {
-          acc[key] = value;
-        }
-        return acc;
-      },
-      {} as Record<string, string | boolean>,
-    );
-
-    setValidatedData(validated);
-  }, [updateData]);
 
   return (
     <div

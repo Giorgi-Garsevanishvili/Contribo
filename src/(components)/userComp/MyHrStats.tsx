@@ -1,7 +1,6 @@
 "use client";
 
 import { HrWarningStatus, RatingAction } from "@/generated/enums";
-import { CiStar } from "react-icons/ci";
 import { FaRegFileAlt } from "react-icons/fa";
 import { FaBriefcase } from "react-icons/fa6";
 import { HiDocument } from "react-icons/hi2";

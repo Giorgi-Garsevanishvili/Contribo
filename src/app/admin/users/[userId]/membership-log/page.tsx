@@ -1,7 +1,6 @@
 "use client";
 
 import MembershipList from "@/(components)/adminComp/users/membershipLogComps/MembershipLogList";
-import PositionHistoryList from "@/(components)/adminComp/users/positionHistoryComps/PositionHistoryList";
 import { useParams } from "next/navigation";
 
 function User() {

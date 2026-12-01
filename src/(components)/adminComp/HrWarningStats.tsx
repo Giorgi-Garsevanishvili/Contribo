@@ -18,8 +18,6 @@ type Data = {
 
 function HrWarningStats() {
   const [hover, setHover] = useState(false);
-  const [typeStats, setTypeStats] = useState<Record<string, number>>({});
-  const [statusStats, setStatusStats] = useState<Record<string, number>>({});
   const [statsShow, setStatsShow] = useState(false);
 
   const router = useRouter();
@@ -29,35 +27,24 @@ function HrWarningStats() {
     [],
   );
 
-  useEffect(() => {
-    if (data) {
-      setStatus(data);
-      setWarningTypeStats(data);
-    }
-  }, [data]);
-
-  const setStatus = (value: Data[]) => {
-    const stats = value.reduce<Record<string, number>>((acc, item) => {
+  const statusStats = (data ?? []).reduce<Record<string, number>>(
+    (acc, item) => {
       const statusName = item.status;
       if (!statusName) return acc;
 
       acc[statusName] = (acc[statusName] || 0) + 1;
       return acc;
-    }, {});
-    setStatusStats(stats);
-  };
+    },
+    {},
+  );
 
-  const setWarningTypeStats = (value: Data[]) => {
-    const stats = value.reduce<Record<string, number>>((acc, item) => {
-      const typeName = item.type.name;
-      if (!typeName) return acc;
+  const typeStats = (data ?? []).reduce<Record<string, number>>((acc, item) => {
+    const typeName = item.type?.name;
+    if (!typeName) return acc;
 
-      acc[typeName] = (acc[typeName] || 0) + 1;
-      return acc;
-    }, {});
-
-    setTypeStats(stats);
-  };
+    acc[typeName] = (acc[typeName] || 0) + 1;
+    return acc;
+  }, {});
 
   useEffect(() => {
     if (!hover) return;

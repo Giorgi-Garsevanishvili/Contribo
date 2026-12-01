@@ -1,17 +1,14 @@
 "use client";
 import Image from "next/image";
-import { useParams } from "next/navigation";
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import { Dispatch, SetStateAction, useState } from "react";
 import { FaUser } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { IoTime } from "react-icons/io5";
 import { MdCardMembership } from "react-icons/md";
 import { FaStar } from "react-icons/fa";
 import { HiWrenchScrewdriver } from "react-icons/hi2";
-import { FaUserEdit } from "react-icons/fa";
 import { IoMdInformationCircleOutline } from "react-icons/io";
 import { MdBadge } from "react-icons/md";
-import { IoIosCloseCircle } from "react-icons/io";
 import { useFetchData } from "@/hooks/useDataFetch";
 import { FcDeleteDatabase } from "react-icons/fc";
 import { ImSpinner9 } from "react-icons/im";
@@ -82,22 +79,16 @@ function UserInfoVolunteer({
 }: {
   setRefetchKey: Dispatch<SetStateAction<number>>;
 }) {
-  const params = useParams();
-  const id = params.userId;
-
   const [open, setOpen] = useState(false);
   const [openPosition, setOpenPosition] = useState(false);
   const [openUpdate, setOpenUpdate] = useState(false);
   const [openUserUpdate, setOpenUserUpdate] = useState(false);
 
-  const { data, isLoadingFetch, refetch, success } = useFetchData<Data>(
+  const { data, isLoadingFetch, refetch } = useFetchData<Data>(
     `/api/user/myProfile`,
     [],
+    () => setOpenUserUpdate(false),
   );
-
-  useEffect(() => {
-    setOpenUserUpdate(false);
-  }, [success]);
 
   const getHighResImage = (url: string) => {
     if (url.includes("googleusercontent.com")) {

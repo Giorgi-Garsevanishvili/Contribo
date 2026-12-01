@@ -77,11 +77,7 @@ function EventInfoModalVolunteer({ event }: { event: EventDataType }) {
     null,
   );
 
-  const {
-    data: feedbacks,
-    isLoading: isLoadingFeedback,
-    refetch: refetchFeedbacks,
-  } = usePaginatedData<FeedbackDataType[] | null>(
+  const { data: feedbacks } = usePaginatedData<FeedbackDataType[] | null>(
     `/api/user/events/${event.id}/eventFeedbacks`,
     null,
     null,

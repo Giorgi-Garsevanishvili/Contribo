@@ -41,7 +41,7 @@ function AccessToggle({
   useEffect(() => {
     if (!userRolesUpdate.roleId) return;
     triggerUpdateData();
-  }, [userRolesUpdate]);
+  }, [userRolesUpdate, triggerUpdateData]);
 
   const handleToggle = async () => {
     const confirm = await ask({

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AlertCircle, Loader } from "lucide-react";
 import * as Nominatim from "nominatim-browser";
 
@@ -18,12 +18,30 @@ interface LocationSearchProps {
 }
 
 export function LocationSearch({ onLocationSelect }: LocationSearchProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<NominatimResult[]>([]);
   const [loading, setLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [useManualInput, setUseManualInput] = useState(false);
+
+  useEffect(() => {
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutsideClick);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+    };
+  }, []);
 
   const performSearch = useCallback(async (text: string): Promise<void> => {
     if (!text || text.length < 3) {
@@ -60,9 +78,7 @@ export function LocationSearch({ onLocationSelect }: LocationSearchProps) {
     }
   }, []);
 
-  const handleSearchSubmit = (event: FormEvent<HTMLFormElement>): void => {
-    event.preventDefault();
-
+  const handleSearchSubmit = (): void => {
     if (loading || query.trim().length < 3) {
       return;
     }
@@ -100,23 +116,8 @@ export function LocationSearch({ onLocationSelect }: LocationSearchProps) {
   };
 
   return (
-    <div className="space-y-2 w-full">
-      <form
-        className="space-y-2"
-        onSubmit={handleSearchSubmit}
-        onBlur={(event) => {
-          const nextFocusedElement = event.relatedTarget;
-
-          if (
-            nextFocusedElement instanceof Node &&
-            event.currentTarget.contains(nextFocusedElement)
-          ) {
-            return;
-          }
-
-          setIsOpen(false);
-        }}
-      >
+    <div ref={containerRef} className="space-y-2 w-full">
+      <div className="space-y-2">
         <div className="relative">
           <label htmlFor="location-search" className="sr-only">
             Search location
@@ -161,13 +162,14 @@ export function LocationSearch({ onLocationSelect }: LocationSearchProps) {
         </div>
 
         <button
-          type="submit"
+          type="button"
+          onClick={handleSearchSubmit}
           disabled={loading || query.trim().length < 3}
           className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 disabled:bg-gray-400 disabled:cursor-not-allowed text-sm font-medium transition-colors"
         >
           {loading ? "Searching…" : "Search"}
         </button>
-      </form>
+      </div>
 
       {error && (
         <div className="p-3 bg-yellow-50 border border-yellow-200 rounded-lg flex gap-2">

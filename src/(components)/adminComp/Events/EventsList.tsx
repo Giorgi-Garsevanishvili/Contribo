@@ -66,7 +66,6 @@ function EventsList() {
   const [limit, setLimit] = useState(10);
   const [statusFilter, setStatusFilter] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
-  const [filterOn, setFilterOn] = useState(false);
   const [assigneeFilter, setAssigneeFilter] = useState("");
   const [fromDateFilter, setFromDateFilter] = useState("");
   const [tillDateFilter, setTillDateFilter] = useState("");
@@ -83,14 +82,6 @@ function EventsList() {
       searchParams.append("search", searchQuery);
     }
 
-    const hasFilter =
-      assigneeFilter ||
-      fromDateFilter ||
-      tillDateFilter ||
-      statusFilter ||
-      (searchQuery.length >= 3 && searchQuery);
-    setFilterOn(!!hasFilter);
-
     return `/api/user/events?${searchParams.toString()}`;
   }, [
     limit,
@@ -102,7 +93,15 @@ function EventsList() {
     tillDateFilter,
   ]);
 
-  const { data: UserData, isLoading } = usePaginatedData<UserResponse[]>(
+  const filterOn = Boolean(
+    assigneeFilter ||
+    fromDateFilter ||
+    tillDateFilter ||
+    statusFilter ||
+    (searchQuery.length >= 3 && searchQuery),
+  );
+
+  const { data: UserData } = usePaginatedData<UserResponse[]>(
     "/api/admin/users/selectList",
     [],
   );

@@ -5,7 +5,6 @@ import { IoIosCloseCircle } from "react-icons/io";
 import usePaginatedData from "@/hooks/usePaginatedData";
 import Pagination from "@/(components)/generalComp/Pagination";
 import QueryFilter from "@/(components)/generalComp/QueryFilter";
-import { useParams } from "next/navigation";
 import { ImSpinner9 } from "react-icons/im";
 import { RiRefreshLine } from "react-icons/ri";
 import HrCaseCardVolunteer from "./HrCaseCardVolunteer";
@@ -100,7 +99,7 @@ function HrCasesListVolunteer({ fetchUrl }: { fetchUrl: string }) {
   const [statusFilter, setStatusFilter] = useState("");
   const [typeFilter, setTypeFilter] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
-  const [filterOn, setFilterOn] = useState(false);
+
   const paginatedUrl = useMemo(() => {
     const searchParams = new URLSearchParams();
     searchParams.append("page", currentPage.toString());
@@ -111,12 +110,12 @@ function HrCasesListVolunteer({ fetchUrl }: { fetchUrl: string }) {
       searchParams.append("search", searchQuery);
     }
 
-    const hasFilter =
-      statusFilter || typeFilter || (searchQuery.length >= 3 && searchQuery);
-    setFilterOn(!!hasFilter);
-
     return `${fetchUrl}?${searchParams.toString()}`;
   }, [fetchUrl, currentPage, limit, statusFilter, typeFilter, searchQuery]);
+
+  const filterOn = Boolean(
+    statusFilter || typeFilter || (searchQuery.length >= 3 && searchQuery),
+  );
 
   const clearFilter = () => {
     handleSearchQuery("");

@@ -1,22 +1,7 @@
 import { HrWarningStatus } from "@/generated/enums";
 import { useUpdateData } from "@/hooks/useDataUpdate";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ImSpinner9 } from "react-icons/im";
-
-type Data = {
-  id: string;
-  name: string;
-  status: string;
-  comment: string;
-  updatedAt: string | null;
-  createdAt: string | null;
-  createdBy: { name: string } | null;
-  updatedBy: { name: string } | null;
-  type: { name: string };
-  assignee: {
-    name: string;
-  };
-};
 
 type DataType = {
   createdAt: string;
@@ -43,27 +28,15 @@ function HrCaseUpdate({
   extraData1?: DataType;
 }) {
   const [updateData, setUpdateData] = useState(CaseUpdateObj);
-  const [validatedData, setValidatedData] = useState({});
+  const validatedData: Partial<typeof CaseUpdateObj> = Object.fromEntries(
+    Object.entries(updateData).filter(([, value]) => value !== ""),
+  );
 
   const { triggerUpdateData, isLoadingUpdate } = useUpdateData(
     `/api/admin/hrWarnings/${id}`,
     validatedData,
     refetch,
   );
-
-  useEffect(() => {
-    const validated = Object.entries(updateData).reduce(
-      (acc, [key, value]) => {
-        if (value !== "") {
-          acc[key] = value;
-        }
-        return acc;
-      },
-      {} as Record<string, string>,
-    );
-
-    setValidatedData(validated);
-  }, [updateData]);
 
   return (
     <div

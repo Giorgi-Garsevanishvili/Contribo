@@ -1,7 +1,6 @@
 "use client";
 
 import usePaginatedData from "@/hooks/usePaginatedData";
-import { Loader } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { BiDotsHorizontalRounded } from "react-icons/bi";

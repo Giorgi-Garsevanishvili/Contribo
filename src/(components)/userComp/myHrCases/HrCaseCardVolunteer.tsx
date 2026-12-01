@@ -16,14 +16,6 @@ type Data = {
   };
 };
 
-type DataType = {
-  createdAt: string;
-  id: string;
-  name: string;
-  type: string;
-  updatedAt: string;
-}[];
-
 export const WARNING_STATUS_COLORS = {
   ACTIVE: {
     bg: "bg-[#00aeef]/20",
@@ -66,17 +58,6 @@ export const WARNING_STATUS_COLORS = {
     shadow: "shadow-slate-200",
   },
 } as const;
-
-const TYPE_ORDER = [
-  "ACTIVE",
-  "UNDER_REVIEW",
-  "ESCALATED",
-  "APPROVED",
-  "RESOLVED",
-  "EXPIRED",
-  "CANCELLED",
-  "ARCHIVED",
-];
 
 function HrCaseCardVolunteer({
   item,

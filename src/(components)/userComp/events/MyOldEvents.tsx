@@ -58,9 +58,10 @@ type EventDataType = {
 
 function MyOldEventsVolunteer() {
   const { data: session } = useSession();
-  const { data, isLoading, counts, refetch } = usePaginatedData<
-    EventDataType[]
-  >(`/api/user/events?status=ENDED&assignee=${session?.user.userId}`, []);
+  const { data, isLoading, counts } = usePaginatedData<EventDataType[]>(
+    `/api/user/events?status=ENDED&assignee=${session?.user.userId}`,
+    [],
+  );
 
   const router = useRouter();
 

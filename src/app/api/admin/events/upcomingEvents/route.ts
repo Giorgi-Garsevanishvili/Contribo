@@ -4,41 +4,7 @@ import prisma from "@/lib/prisma";
 import { requireRole } from "@/lib/serverAuth";
 import { NextRequest, NextResponse } from "next/server";
 
-type EventResponse = {
-  id: string;
-  name: string;
-  updatedBy: {
-    name: string | null;
-  } | null;
-  region: {
-    name: string;
-  } | null;
-  createdBy: {
-    name: string | null;
-  } | null;
-  startTime: Date;
-  assignments: {
-    user: {
-      name: string | null;
-    } | null;
-  }[];
-};
-
-type PaginationMeta = {
-  currentPage: number;
-  totalPages: number;
-  totalCount: number;
-  limit: number;
-  hasNextPage: boolean;
-  hasPrevPage: boolean;
-};
-
-type ApiResponse = {
-  data: EventResponse[];
-  pagination: PaginationMeta;
-};
-
-export const GET = async (req: NextRequest) => {
+export const GET = async (_req: NextRequest) => {
   try {
     const thisUser = await requireRole("ADMIN");
 

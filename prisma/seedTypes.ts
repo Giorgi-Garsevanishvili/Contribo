@@ -3,7 +3,7 @@ export type NamedModel<T extends NamedSeedData> = {
   findUnique(args: { where: { name: string } }): Promise<unknown | null>;
   upsert(args: {
     where: { name: string };
-    update: {};
+    update: Record<string, never>;
     create: T;
   }): Promise<unknown>;
 };

@@ -2,7 +2,7 @@ import { useCompAlert } from "@/hooks/useCompAlert";
 import { useFetchData } from "@/hooks/useDataFetch";
 import { getClientErrorMessage } from "@/lib/errors/clientErrors";
 import axios from "axios";
-import { BaseSyntheticEvent, useEffect, useRef, useState } from "react";
+import { BaseSyntheticEvent, useRef, useState } from "react";
 import { AiOutlineUserAdd } from "react-icons/ai";
 import { ImSpinner9 } from "react-icons/im";
 
@@ -16,17 +16,12 @@ type RoleData = {
 const UserAddObj = { email: "", roleId: [""] };
 
 function GrantAccessComp({ refetch }: { refetch: () => void }) {
-  const [roles, setRoles] = useState<RoleData>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [addUser, setAddUser] = useState(UserAddObj);
   const { data, isLoadingFetch } = useFetchData<RoleData>("/api/admin/roles");
+  const roles = (data ?? []).filter((role) => role.name !== "QIRVEX");
   const { triggerCompAlert } = useCompAlert();
   const triggerCompAlertRef = useRef(triggerCompAlert);
-
-  useEffect(() => {
-    const filteredRoles = data?.filter((r) => r.name !== "QIRVEX");
-    filteredRoles ? setRoles(filteredRoles) : null;
-  }, [data]);
 
   const handleGrantAccess = async (e: BaseSyntheticEvent) => {
     try {

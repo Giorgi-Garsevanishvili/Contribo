@@ -57,9 +57,10 @@ type EventDataType = {
 };
 
 function LiveEventsVolunteer() {
-  const { data, isLoading, counts, refetch } = usePaginatedData<
-    EventDataType[]
-  >(`/api/user/events?status=LIVE`, []);
+  const { data, isLoading, counts } = usePaginatedData<EventDataType[]>(
+    `/api/user/events?status=LIVE`,
+    [],
+  );
 
   const router = useRouter();
   const now = new Date();

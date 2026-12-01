@@ -1,9 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Photo1 from "../../../../public/eventPhotos/eventPhoto1.jpg";
 import Photo2 from "../../../../public/eventPhotos/eventPhoto2.jpg";
-import Photo3 from "../../../../public/eventPhotos/eventPhoto3.jpg";
 import { FaLocationDot } from "react-icons/fa6";
 import { IoIosTime } from "react-icons/io";
 import { FaCalendarAlt, FaCheckCircle } from "react-icons/fa";
@@ -64,7 +62,7 @@ function EventsListCard({
   event: EventDataType;
   refetch: () => void;
 }) {
-  const { openModal, closeModal } = useModal();
+  const { openModal } = useModal();
 
   const takenSlot = event.availabilities.reduce(
     (acc, curr) => acc + curr._count.availabilityEntries,

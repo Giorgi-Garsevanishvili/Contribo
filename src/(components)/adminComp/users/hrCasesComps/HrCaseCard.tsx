@@ -69,17 +69,6 @@ export const WARNING_STATUS_COLORS = {
   },
 } as const;
 
-const TYPE_ORDER = [
-  "ACTIVE",
-  "UNDER_REVIEW",
-  "ESCALATED",
-  "APPROVED",
-  "RESOLVED",
-  "EXPIRED",
-  "CANCELLED",
-  "ARCHIVED",
-];
-
 function HrCaseCard({
   item,
   isOpenId,

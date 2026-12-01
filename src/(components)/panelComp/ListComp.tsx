@@ -47,7 +47,7 @@ function ListComp(props: ListCompParams) {
       <ul className="flex flex-col grow gap-2 items-start justify-center">
         {filteredData.length > 0 ? (
           type === "user" ? (
-            filteredData.map((item, index) => (
+            filteredData.map((item) => (
               <li
                 className="flex bg-gray-700 rounded-lg w-full p-1 items-center justify-between"
                 key={item.id}

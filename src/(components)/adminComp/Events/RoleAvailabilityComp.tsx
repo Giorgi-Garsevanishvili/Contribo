@@ -16,8 +16,8 @@ interface NewDataProps {
   id: string;
   name: string;
   finalized: string | null;
-  eventStart: string
-  eventEnd:string
+  eventStart: string;
+  eventEnd: string;
 }
 
 type AvailabilityData = {
@@ -102,11 +102,12 @@ function RoleAvailabilityComp({
 
   useEffect(() => {
     refetch();
-  }, [parentRefetch]);
+  }, [parentRefetch, refetch]);
 
-  const { data: RolesData, isLoading: isLoadingRoles } = usePaginatedData<
-    RolesData[]
-  >("/api/admin/eventRoles", []);
+  const { data: RolesData } = usePaginatedData<RolesData[]>(
+    "/api/admin/eventRoles",
+    [],
+  );
 
   return (
     <div className="flex flex-col justify-between transition-all duration-300 ease-out w-full h-fit p-2 gap-5 rounded-sm bg-cyan-900 border border-gray-600">

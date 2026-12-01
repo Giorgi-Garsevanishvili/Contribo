@@ -11,7 +11,6 @@ import { useModal } from "../../../../context/ModalContext";
 import RoleAvailabilityComp from "./RoleAvailabilityComp";
 import { MdDone } from "react-icons/md";
 import AssignmentsModalComp from "./AssignmentsModalComp";
-import { Prisma } from "@/generated/client";
 
 interface CreateEventFormData {
   name: string;
@@ -95,11 +94,11 @@ function EventCreateModal({ parentRefetch }: { parentRefetch: () => void }) {
         throw new Error("All Fields Must be provided");
       }
 
-       const payload = {
-      ...formData,
-      startTime: new Date(formData.startTime).toISOString(),
-      endTime: new Date(formData.endTime).toISOString(),
-    };
+      const payload = {
+        ...formData,
+        startTime: new Date(formData.startTime).toISOString(),
+        endTime: new Date(formData.endTime).toISOString(),
+      };
 
       const response = await axios.post("/api/admin/events", payload);
       triggerCompAlertRef.current({

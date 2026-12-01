@@ -86,18 +86,18 @@ export const PUT = async (req: NextRequest, context: Context) => {
         data: { rating: Math.round(avgEventScore) },
       });
 
-      return { avgEventScore };
-    });
+      const updateResponse = await tx.eventFeedback.update({
+        where: { id },
+        data: body,
+        select: { event: { select: { name: true } } },
+      });
 
-    const response = await prisma.eventFeedback.update({
-      where: { id },
-      data: body,
-      select: { event: { select: { name: true } } },
+      return { avgEventScore, updatedEventRating, updateResponse };
     });
 
     return NextResponse.json(
       {
-        message: `Feedback Updated for Event: ${response.event?.name}. Updated Rating: ${returnData.avgEventScore}`,
+        message: `Feedback Updated for Event: ${returnData.updateResponse.event?.name}. Updated Rating: ${returnData.updatedEventRating}`,
       },
       { status: 200 },
     );

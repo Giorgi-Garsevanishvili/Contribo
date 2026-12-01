@@ -81,9 +81,7 @@ function AssignmentsModalComp({
   const { closeModal } = useModal();
   const [isOpen, setIsOpen] = useState(false);
 
-  const handleSkip = () => {
-    closeModal;
-  };
+  const handleSkip = () => closeModal();
 
   const {
     data,
@@ -95,13 +93,14 @@ function AssignmentsModalComp({
     stepAction,
   );
 
-  const { data: RolesData, isLoading: isLoadingRoles } = usePaginatedData<
-    RolesData[]
-  >("/api/admin/eventRoles", []);
+  const { data: RolesData } = usePaginatedData<RolesData[]>(
+    "/api/admin/eventRoles",
+    [],
+  );
 
   useEffect(() => {
     refetch();
-  }, [parentRefetch]);
+  }, [parentRefetch, refetch]);
 
   return (
     <div className="flex flex-col justify-between transition-all duration-300 ease-out w-full h-full p-2 gap-5 rounded-sm bg-cyan-900 border border-gray-600">

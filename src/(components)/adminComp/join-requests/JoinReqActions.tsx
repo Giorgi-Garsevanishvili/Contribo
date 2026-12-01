@@ -1,8 +1,7 @@
 import { ReqStatus } from "@/generated/enums";
-import { useCompAlert } from "@/hooks/useCompAlert";
 import { useConfirmTab } from "@/hooks/useConfirmTab";
 import { useUpdateData } from "@/hooks/useDataUpdate";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { FaCheck } from "react-icons/fa6";
 import { GiSandsOfTime } from "react-icons/gi";
 import { ImSpinner9 } from "react-icons/im";
@@ -21,9 +20,8 @@ function JoinReqActions({
     status: currentStatus,
   });
   const [isLoading, setIsLoading] = useState(false);
-  const { triggerCompAlert } = useCompAlert();
   const { ask } = useConfirmTab();
-  const triggerCompAlertRef = useRef(triggerCompAlert);
+
   const { triggerUpdateData, isLoadingUpdate } = useUpdateData(
     `/api/admin/joinRequests/${id}`,
     validatedData,
@@ -31,26 +29,26 @@ function JoinReqActions({
   );
 
   useEffect(() => {
-    if (validatedData.status === currentStatus) {
-      setIsLoading(false);
-      return;
+    if (validatedData.status !== currentStatus) {
+      triggerUpdateData();
     }
-    triggerUpdateData();
-    setIsLoading(false);
-  }, [validatedData]);
+  }, [validatedData, currentStatus, triggerUpdateData]);
 
   const handleAction = async ({ NewStatus }: { NewStatus: ReqStatus }) => {
     setIsLoading(true);
+
     const confirmed = await ask({
       title: "Would You Like To Change Status To:",
       value: `${NewStatus}`,
       message: "Please Double Check Your Action!",
     });
 
-    if (!confirmed) {
+    if (!confirmed || NewStatus === currentStatus) {
       setIsLoading(false);
       return;
     }
+
+    setIsLoading(false);
     setValidatedData({ status: NewStatus });
   };
 

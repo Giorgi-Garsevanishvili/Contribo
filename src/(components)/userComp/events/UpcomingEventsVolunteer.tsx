@@ -56,9 +56,10 @@ type EventDataType = {
 };
 
 function UpcomingEventsVolunteer() {
-  const { data, isLoading, counts, refetch } = usePaginatedData<
-    EventDataType[]
-  >(`/api/user/events?status=FUTURE`, []);
+  const { data, isLoading, counts } = usePaginatedData<EventDataType[]>(
+    `/api/user/events?status=FUTURE`,
+    [],
+  );
 
   const router = useRouter();
 

@@ -1,8 +1,6 @@
 import Link from "next/link";
 
 function Footer() {
-  // const date = new Date();
-  const versionInfo = process.env.VERSION_TEXT
   return (
     <footer className="flex justify-center bg-transparent  overflow-hidden h-auto w-vw p-4 m-0">
       <div className="text-center items-center flex flex-col m-0">

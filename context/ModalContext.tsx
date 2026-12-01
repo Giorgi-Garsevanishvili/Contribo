@@ -20,6 +20,7 @@ type ModalContextType = {
     parentRefetch?: () => void,
   ) => void;
   closeModal: () => void;
+  refetchParent?: () => void;
 };
 
 const ModalContext = createContext<ModalContextType | null>(null);
@@ -31,6 +32,10 @@ export function ModalProvider({ children }: { children: ReactNode }) {
   const [subTitle, setSubTitle] = useState<string>("");
   const [parentRefetch, setParentRefetch] = useState<(() => void) | null>(null);
 
+  const refetchParent = () => {
+    parentRefetch?.();
+  };
+
   const openModal = (
     title?: string,
     subTitle?: string,
@@ -41,9 +46,7 @@ export function ModalProvider({ children }: { children: ReactNode }) {
     setTitle(title || "");
     setSubTitle(subTitle || "");
     setIsOpen(true);
-    if (parentRefetch) {
-      setParentRefetch(() => parentRefetch);
-    }
+    setParentRefetch(() => parentRefetch ?? null);
   };
 
   const closeModal = () => {
@@ -75,6 +78,7 @@ export function ModalProvider({ children }: { children: ReactNode }) {
         content,
         openModal,
         closeModal,
+        refetchParent,
       }}
     >
       {children}

@@ -1,17 +1,9 @@
 "use client";
 import { FeedbackRequestStatus } from "@/generated/enums";
 import usePaginatedData from "@/hooks/usePaginatedData";
-import { useEffect } from "react";
-import {
-  AiFillCheckCircle,
-  AiFillPlayCircle,
-  AiOutlineAlert,
-  AiOutlineAppstore,
-} from "react-icons/ai";
+import { AiFillPlayCircle, AiOutlineAppstore } from "react-icons/ai";
 import { CiCalendar } from "react-icons/ci";
 import { GoClock } from "react-icons/go";
-import { ImSpinner9 } from "react-icons/im";
-import { LuPartyPopper } from "react-icons/lu";
 import { MdEventAvailable, MdNotificationImportant } from "react-icons/md";
 import { PiUserCircleCheck } from "react-icons/pi";
 
@@ -112,7 +104,7 @@ type ApiResponse = {
 };
 
 function HomeEventStats() {
-  const { isLoading, stats, eventFeedbacks, refetch } =
+  const { isLoading, stats, eventFeedbacks } =
     usePaginatedData<ApiResponse | null>(`/api/user/events/myStats`, null);
 
   return (

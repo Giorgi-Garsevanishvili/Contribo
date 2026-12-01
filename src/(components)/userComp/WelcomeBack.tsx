@@ -1,7 +1,5 @@
 "use client";
 import usePaginatedData from "@/hooks/usePaginatedData";
-import { useRouter } from "next/navigation";
-import { IoIosArrowForward } from "react-icons/io";
 import { useSession } from "next-auth/react";
 import { BiSolidBookmarkHeart } from "react-icons/bi";
 import {
@@ -74,12 +72,7 @@ type UserStatsType = {
 function WelcomeBack() {
   const { data: session } = useSession();
 
-  const { data, isLoading, counts, refetch } = usePaginatedData<UserStatsType>(
-    `/api/user/myProfile`,
-    null,
-  );
-
-  const router = useRouter();
+  const { data } = usePaginatedData<UserStatsType>(`/api/user/myProfile`, null);
 
   return (
     <div className="flex md:flex-row h-fit flex-col md:w-[80%] grow w-full gap-2">

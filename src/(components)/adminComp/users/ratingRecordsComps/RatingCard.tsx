@@ -19,14 +19,6 @@ type Data = {
   value: number;
 };
 
-type DataType = {
-  createdAt: string;
-  id: string;
-  name: string;
-  type: string;
-  updatedAt: string;
-}[];
-
 export const RATING_ACTION_COLORS = {
   DECREASE: {
     bg: "bg-red-100",
