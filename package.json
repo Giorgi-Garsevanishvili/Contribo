@@ -68,5 +68,12 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "allowScripts": {
+    "esbuild@0.27.2": true,
+    "prisma@7.10.1": true,
+    "unrs-resolver@1.11.1": true,
+    "@prisma/engines@7.10.1": true,
+    "fsevents@2.3.3": true
+  }
 }
