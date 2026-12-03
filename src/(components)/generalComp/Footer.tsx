@@ -1,7 +1,9 @@
+"use client";
+import { useAppInfo } from "@/hooks/useAppInfo";
 import Link from "next/link";
 
 function Footer() {
-  const releaseName = process.env.NEXT_PUBLIC_APP_RELEASE_NAME || "Contribo";
+  const { releaseName } = useAppInfo();
   return (
     <footer className="flex justify-center bg-transparent  overflow-hidden h-auto w-vw p-4 m-0">
       <div className="text-center items-center flex flex-col m-0">

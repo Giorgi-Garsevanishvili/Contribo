@@ -1,7 +1,9 @@
+"use client";
+import { useAppInfo } from "@/hooks/useAppInfo";
 import Link from "next/link";
 
 function BrandMark() {
-  const releaseName = process.env.NEXT_PUBLIC_APP_RELEASE_NAME || "Contribo";
+  const { releaseName } = useAppInfo();
   return (
     <Link target="_blank" className="dev-link" href="https://qirvex.dev/">
       <div className="flex grow m-4 items-center justify-center flex-col">
