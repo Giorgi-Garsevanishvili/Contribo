@@ -4,8 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
-    "start": "next start ",
+    "build": "next build --turbopack && npm run copy:standalone-assets",
+    "copy:standalone-assets": "mkdir -p .next/standalone/.next/static && cp -a .next/static/. .next/standalone/.next/static/ && if [ -d public ]; then cp -a public .next/standalone/public; fi",
+    "start": "node .next/standalone/server.js",
     "lint": "eslint",
     "test": "vitest",
     "postinstall": "prisma generate"

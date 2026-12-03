@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 function Footer() {
+  const releaseName = process.env.NEXT_PUBLIC_APP_RELEASE_NAME || "Contribo";
   return (
     <footer className="flex justify-center bg-transparent  overflow-hidden h-auto w-vw p-4 m-0">
       <div className="text-center items-center flex flex-col m-0">
@@ -8,9 +9,9 @@ function Footer() {
           <h3
             className={`flex p-1 shadow text-[10px] shadow-gray-200/60 px-5 rounded-t-md font-light  bg-gray-800 text-white w-fit items-center justify-center`}
           >
-            BETA 1.0
+            {releaseName} Workspace
           </h3>
-          <h1 className="orbitron px-7 w-full py-0.5 rounded-lg bg-gray-100/85 md:px-0  text-lg font-bold text-[#34495e] inline-block select-none relative">
+          <h1 className="orbitron px-7 w-full py-0.5 md:rounded-lg rounded-sm  bg-gray-100/85 md:px-0  text-lg font-bold text-[#34495e] inline-block select-none relative">
             <Link
               target="_blank"
               className="dev-link"

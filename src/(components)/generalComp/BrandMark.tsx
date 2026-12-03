@@ -1,13 +1,14 @@
 import Link from "next/link";
 
 function BrandMark() {
+  const releaseName = process.env.NEXT_PUBLIC_APP_RELEASE_NAME || "Contribo";
   return (
     <Link target="_blank" className="dev-link" href="https://qirvex.dev/">
       <div className="flex grow m-4 items-center justify-center flex-col">
         <div
           className={`flex p-1 shadow shadow-gray-200/60 px-5 rounded-t-md font-light  bg-gray-800 text-[10px] text-white w-fit items-center justify-center`}
         >
-          <h3>BETA 1.0</h3>
+          <h3>{releaseName} Workspace</h3>
         </div>
         <div className="flex justify-center bg-slate-100 rounded-md   items-center overflow-hidden h-auto w-full p-2">
           <div className="text-center flex items-center justify-center m-0">
