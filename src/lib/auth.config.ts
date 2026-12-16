@@ -22,7 +22,7 @@ const authConfig: NextAuthConfig = {
   ],
   session: {
     strategy: "jwt",
-    maxAge: 20 * 60,
+    maxAge: 60 * 60,
   },
   cookies: {
     sessionToken: {
