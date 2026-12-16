@@ -6,7 +6,7 @@ function BrandMark() {
   const { releaseName } = useAppInfo();
   return (
     <Link target="_blank" className="dev-link" href="https://qirvex.dev/">
-      <div className="flex grow m-4 items-center justify-center flex-col">
+      <div className="flex grow mx-4 my-1 items-center justify-center flex-col">
         <div
           className={`flex p-1 shadow shadow-gray-200/60 px-5 rounded-t-md font-light  bg-gray-800 text-[10px] text-white w-fit items-center justify-center`}
         >

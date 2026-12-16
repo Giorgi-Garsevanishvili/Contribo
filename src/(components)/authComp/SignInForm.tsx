@@ -22,7 +22,7 @@ const SignInForm = async ({ showLogo }: { showLogo: boolean }) => {
             />
           </div>
           <p
-            className={`${showLogo ? "hidden" : "flex"} text-2xl bg-white/75 select-none shadow-2xl text-[#18324d] rounded-tl-xl rounded-br-xl shadow-gray-500 font-bold justify-center items-center p-2 m-2 w-fit `}
+            className={`${showLogo ? "hidden" : "flex"} text-xl bg-white/75 select-none shadow-2xl text-[#18324d] rounded-sm shadow-gray-500 font-bold justify-center items-center px-2 py-1 m-2 w-fit `}
           >
             Log In
           </p>
