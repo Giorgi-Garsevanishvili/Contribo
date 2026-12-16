@@ -12,7 +12,7 @@ function SideBarToggle({
 }) {
   const [open, setOpen] = useState(true);
   return (
-    <div className="flex h-screen w-screen">
+    <div className="flex h-dvh w-full overflow-hidden">
       <div
         className={`transition-all hidden duration-300 ${open ? "w-60 md:block" : "w-0 overflow-hidden"}`}
       >
@@ -22,7 +22,9 @@ function SideBarToggle({
           {sideBar}
         </div>
       </div>
-      <div className="flex-1 overflow-y-auto relative no-scrollbar h-full">{children}</div>
+      <div className="flex-1 overflow-y-auto relative no-scrollbar h-full">
+        {children}
+      </div>
       <button
         className={`btn ${open ? "left-60" : ""} bottom-3 hidden md:flex absolute bg-gray-600 rounded-lg p-2 border h-fit w-fit text-white`}
         onClick={() => setOpen(!open)}

@@ -1,116 +1,156 @@
-# 🧩 Contribo
+# Contribo
 
-**Contribo** is an internal management platform designed to organize events, roles, and user participation efficiently.  
-It aims to simplify collaboration, automate routine tasks like feedback collection and email notifications, and maintain clear records of contributions within an organization.
+Contribo is an organisational management platform designed to
+coordinate events, roles, user participation, and contributions.
 
----
+The project aims to simplify organisational collaboration,
+automate routine processes such as feedback collection and
+notifications, and maintain structured records of activities.
 
-## 🚧 Project Status
+## Project Status
 
-> **Note:** Contribo is currently under active development.  
-> Core database models and backend structure are being defined and tested.
+Contribo is under active development.
 
----
+## Technology Stack
 
-## 🧱 Tech Stack
-
-- **Framework:** [Next.js](https://nextjs.org/)
+- **Framework:** Next.js
 - **Language:** TypeScript
 - **Database:** PostgreSQL
-- **ORM:** [Prisma](https://www.prisma.io/)
-- **Authentication:** NextAuth.js / Auth.js
-- **Deployment:** Vercel or Netlify; the target platform is not finalized.
+- **ORM:** Prisma
+- **Authentication:** Auth.js
+- **Package manager:** npm
 
----
+## Deployment
 
-## 🛠️ Local Development
+Contribo is designed to be deployed on infrastructure selected
+by the organisation operating the application.
 
-1. Install dependencies:
+Possible hosting environments include:
 
-   ```bash
-   npm install
-   ```
+- Cloud application hosting platforms
+- Virtual private servers
+- Container-based infrastructure
+- Self-hosted environments
 
-   `DATABASE_URL` must be configured first because Prisma reads it during client generation.
+The project does not require the use of the original author's
+cloud accounts or infrastructure.
 
-2. Create a `.env` file in the project root:
+See the deployment documentation for general requirements
+and provider-specific instructions.
 
-   ```env
-   DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE?schema=public"
+## Getting Started
 
-   GOOGLE_ID="your-google-oauth-client-id"
-   GOOGLE_SECRET="your-google-oauth-client-secret"
+### Requirements
 
-   INITIAL_USER_EMAIL="your-email@example.com"
+- Node.js (compatible with the project configuration)
+- npm
+- PostgreSQL
+- Git
 
-   AUTH_SECRET="your-long-random-secret"
-   AUTH_TRUST_HOST="true"
-   ```
+### Installation
 
-   Replace the example values with your own. Keep `.env` private and never commit real credentials. Review `AUTH_TRUST_HOST` for your hosting and authentication setup before production.
+Clone the repository:
 
-3. Apply the development database migrations:
+```bash
+git clone <REPOSITORY_URL>
+cd Contribo
+```
 
-   ```bash
-   npx prisma migrate dev
-   ```
+Install dependencies:
 
-4. Seed the database:
+```bash
+npm ci
+```
 
-   ```bash
-   npx prisma db seed
-   ```
+Create third party notices:
 
-   The seed uses `DATABASE_URL` to choose the database. It creates initial roles, regions, event roles, and other reference data, and adds the email in `INITIAL_USER_EMAIL` as an allowed user with the roles configured in the seed data. The seed can be run again safely.
+```bash
+node scripts/generate-third-party-notices.mjs
+```
 
-5. Start the development server:
+Create your environment file:
 
-   ```bash
-   npm run dev
-   ```
+```bash
+cp .env.example .env
+```
 
-## 🔐 Environment Variables
+Configure your database and authentication credentials.
 
-| Variable             | Purpose                                                                   |
-| -------------------- | ------------------------------------------------------------------------- |
-| `DATABASE_URL`       | PostgreSQL connection string used by Prisma.                              |
-| `GOOGLE_ID`          | Google OAuth client ID.                                                   |
-| `GOOGLE_SECRET`      | Google OAuth client secret.                                               |
-| `INITIAL_USER_EMAIL` | Email added as the initial allowed user when seeding.                     |
-| `AUTH_SECRET`        | Secret used by authentication.                                            |
-| `AUTH_TRUST_HOST`    | Authentication host-trust setting; review for the deployment environment. |
+Generate the Prisma client:
 
-Use separate database credentials for development, testing, and production. Confirm `DATABASE_URL` points to the intended database before running migrations or seeding.
+```bash
+npx prisma generate
+```
 
----
+Apply development migrations:
 
-## 🗂️ Database Overview (Core Models)
+```bash
+npx prisma migrate dev
+```
 
-- `User` – stores user information, status, and history
-- `Event` – includes event details, time, and feedback
-- `EventAssignment` – connects users to roles within specific events
-- `EventsRole` – defines available roles for events
-- `EventFeedback` – collects participants’ comments and evaluations
-- `RatingHistory`, `PositionHistory`, `MemberStatusLog` – track user-related changes over time
-- And more...
+Seed the development database:
 
----
+```bash
+npx prisma db seed
+```
 
-## 🔒 GDPR & Data Handling
+Start the development server:
 
-The schema includes soft-deletion fields for users and uses cascading deletion on selected relations.
-Review data-retention and deletion behavior before production use;
-this project has not been independently assessed for GDPR compliance.
+```bash
+npm run dev
+```
 
----
+### Production
 
-## 🧠 Future Plans
+Production deployment requires a configured database,
+authentication providers, environment variables, and
+a suitable Node.js hosting environment.
 
-- Secure email template system for automated notifications
-- Project Test suites
+See [Deployment](docs/DEPLOYMENT.md).
 
----
+## Documentation
 
-**Author:** Giorgi Garsevanishvili  
-**Project Name:** Contribo  
-**Status:** In Development 🚀
+| Document   | Description                      |
+| ---------- | -------------------------------- |
+| Deployment | General deployment requirements  |
+| Security   | Security practices and reporting |
+| License    | License                          |
+
+## Security
+
+Please read [SECURITY.md](SECURITY.md) before reporting
+security vulnerabilities.
+
+Do not publish credentials, production configuration,
+private keys, or sensitive user data.
+
+## Privacy and Data Protection
+
+Contribo may process personal information, including user
+accounts, organisational membership, event participation,
+and feedback.
+
+Organisations operating the platform are responsible for
+assessing their legal obligations, privacy notices, data
+retention, access controls, and deletion procedures.
+
+The presence of database deletion fields or cascading
+relationships does not establish GDPR compliance.
+
+## Licensing
+
+Contribo is source-available under the PolyForm Noncommercial License 1.0.0.
+You may use, copy, modify, and distribute Contribo for noncommercial purposes,
+including use by non-governmental and other noncommercial organisations for their internal activities.
+Commercial use is not permitted under this licence.
+For commercial licensing, contact Giorgi Garsevanishvili.
+
+The Contribo name and logo may be used to identify and operate an unmodified deployment of the original Contribo project. However, the PolyForm Noncommercial License does not grant permission to use the Contribo name, logo, or branding to imply official endorsement, affiliation, or ownership of modified versions, forks, or independently developed products. Such uses require prior written permission from the copyright holder.
+
+Third-party dependencies remain under their own licences.
+
+See [LICENSE](LICENSE) for further information.
+
+## Author
+
+Giorgi Garsevanishvili

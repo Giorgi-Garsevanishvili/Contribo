@@ -1,7 +1,14 @@
 import "../app/styles/globals.css";
+import { Orbitron } from "next/font/google";
 import { Metadata } from "next";
 import { Providers } from "@/(components)/providers/Providers";
 import AuthProvider from "@/(components)/providers/authProvider";
+
+const orbitron = Orbitron({
+  subsets: ["latin"],
+  variable: "--font-orbitron",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Contribo - by Qirvex™",
@@ -23,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${orbitron.variable}`}>
       <body className="flex layout-body flex-col w-full min-h-screen">
         <AuthProvider>
           <Providers>

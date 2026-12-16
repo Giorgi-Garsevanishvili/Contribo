@@ -19,10 +19,10 @@ export default function SignIn({ prov, icon, disabled }: SignInProps) {
     >
       <button
         disabled={disabled}
-        className="disabled:opacity-40 btn-log w-full"
+        className="disabled:opacity-40  btn-log w-full"
         type="submit"
       >
-        Log In By {prov.toLocaleUpperCase()} {icon}
+        Continue with <span className="capitalize">{prov.trim()}</span> {icon}
       </button>
     </form>
   );
