@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   output: "standalone",
 
   images: {
+    unoptimized: true, // this setting is only for azure standalone deployments
     remotePatterns: [
       {
         protocol: "https",
