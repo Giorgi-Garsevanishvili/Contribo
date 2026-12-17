@@ -22,7 +22,7 @@ const authConfig: NextAuthConfig = {
   ],
   pages: {
     signIn: "/signin",
-    error: "auth-error",
+    error: "/auth-error",
   },
   session: {
     strategy: "jwt",
