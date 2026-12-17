@@ -20,6 +20,10 @@ const authConfig: NextAuthConfig = {
       allowDangerousEmailAccountLinking: false,
     }),
   ],
+  pages: {
+    signIn: "/signin",
+    error: "auth-error",
+  },
   session: {
     strategy: "jwt",
     maxAge: 60 * 60,
