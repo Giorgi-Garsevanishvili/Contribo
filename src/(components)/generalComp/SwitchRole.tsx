@@ -1,5 +1,5 @@
 "use client";
-import { normalizePage, ROLE_ROUTE_MAP } from "@/lib/roleRoutes";
+import { normalizeRole, ROLE_ROUTE_MAP } from "@/lib/roleRoutes";
 import SwitchPageButton from "./SwitchPageButton";
 import { Session } from "next-auth";
 import { useState } from "react";
@@ -12,7 +12,7 @@ function SwitchRole({
   page: string;
   session: Session | null;
 }) {
-  const currentRole = normalizePage(page);
+  const currentRole = normalizeRole(page);
   const [openToggle, setOpenToggle] = useState(false);
 
   return (

@@ -4,4 +4,4 @@ export const ROLE_ROUTE_MAP: Record<string, string> = {
   REGULAR: "volunteer",
 };
 
-export const normalizePage = (v: string) => v.toLowerCase().replace(/\s+/g, "");
+export const normalizeRole = (v: string) => v.toLowerCase().replace(/\s+/g, "");

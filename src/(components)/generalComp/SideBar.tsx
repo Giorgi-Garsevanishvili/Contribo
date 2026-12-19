@@ -8,7 +8,7 @@ import { FaStar } from "react-icons/fa";
 import { IoSettingsSharp } from "react-icons/io5";
 import { PiPlantFill } from "react-icons/pi";
 import SwitchPageButton from "../generalComp/SwitchPageButton";
-import { normalizePage, ROLE_ROUTE_MAP } from "@/lib/roleRoutes";
+import { normalizeRole, ROLE_ROUTE_MAP } from "@/lib/roleRoutes";
 import BrandMark from "../generalComp/BrandMark";
 import ContriboLogo from "../../../public/Ind-Logo-Contribo-4-no-fill.svg";
 import { MdSettingsSuggest } from "react-icons/md";
@@ -20,7 +20,7 @@ import LegalLinks from "./LegalLinks";
 
 function SideBar({ page }: { page: string }) {
   const session = useSession();
-  const currentRole = normalizePage(page);
+  const currentRole = normalizeRole(page);
   return (
     <aside className="w-60 h-full border-r border-slate-200 flex flex-col bg-gray-600 text-2xl z-150">
       <div className="p-6 flex items-center gap-3 text-gray-200">
