@@ -16,7 +16,7 @@ import ConsoleSideBarActions from "./ConsoleSideBarActions";
 import AdminSideBarActions from "./AdminSideBarActions";
 import VolunteerSideBarActions from "./VolunteerSideBarActions";
 import { useSession } from "next-auth/react";
-import Link from "next/link";
+import LegalLinks from "./LegalLinks";
 
 function SideBar({ page }: { page: string }) {
   const session = useSession();
@@ -73,14 +73,7 @@ function SideBar({ page }: { page: string }) {
         )}
       </nav>
       <BrandMark />
-      <div className="flex p-2 items-center justify-center gap-2 text-[11px] tracking-wide text-slate-400">
-        <Link
-          href="/licenses"
-          className="transition-colors hover:text-slate-300 hover:underline hover:underline-offset-4"
-        >
-          Open-source licences
-        </Link>
-      </div>
+      <LegalLinks className="p-2" />
       <div className="p-4 border-t border-slate-200 ">
         <div className="flex items-center gap-3 p-2 rounded-xl bg-slate-200">
           <div className="flex flex-col items-center justify-center">
