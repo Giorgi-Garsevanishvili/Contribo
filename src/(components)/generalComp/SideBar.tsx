@@ -16,7 +16,6 @@ import ConsoleSideBarActions from "./ConsoleSideBarActions";
 import AdminSideBarActions from "./AdminSideBarActions";
 import VolunteerSideBarActions from "./VolunteerSideBarActions";
 import { useSession } from "next-auth/react";
-import Link from "next/link";
 import LegalLinks from "./LegalLinks";
 
 function SideBar({ page }: { page: string }) {
