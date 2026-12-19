@@ -8,6 +8,7 @@ import SideBar from "@/(components)/generalComp/SideBar";
 import WelcomeBar from "@/(components)/generalComp/WelcomeBar";
 import MobileBar from "@/(components)/generalComp/MobileBar";
 import NavBar from "@/(components)/generalComp/NavBar";
+import LegalLinks from "@/(components)/generalComp/LegalLinks";
 
 export const metadata: Metadata = {
   title: "Console - Contribo - by Qirvex™",
@@ -63,6 +64,7 @@ export default async function RootLayout({
             {roles}
             {regions}
           </main>
+          <LegalLinks className="relative z-10 w-full m-2 shrink-0 px-4 pb-6 pt-2 md:hidden" />
         </div>
         <MobileBar page="CONSOLE" />
       </SideBarToggle>

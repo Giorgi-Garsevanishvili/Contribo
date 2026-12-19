@@ -11,7 +11,7 @@ export default function LicensesPage() {
       </div>
 
       <main className="w-full max-w-3xl px-4 pb-10 sm:px-6">
-        <header className="mb-6">
+        <header className="mb-6 rounded-2xl border border-slate-600/70 bg-slate-900/90 p-5 shadow-lg backdrop-blur sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
             Contribo · Legal
           </p>
@@ -68,7 +68,7 @@ export default function LicensesPage() {
           ))}
         </div>
 
-        <footer className="mt-6 border-t border-slate-700 pt-4 text-xs leading-relaxed text-slate-400">
+        <footer className="mt-6 border-t rounded-2xl border border-slate-600/70 bg-slate-900/90 p-5 shadow-lg backdrop-blur sm:p-6 pt-4 text-xs leading-relaxed text-slate-400">
           <p>
             Contribo © 2025–2026 Giorgi Garsevanishvili ·{" "}
             <a

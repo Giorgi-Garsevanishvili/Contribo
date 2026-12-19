@@ -8,7 +8,7 @@ import { FaStar } from "react-icons/fa";
 import { IoSettingsSharp } from "react-icons/io5";
 import { PiPlantFill } from "react-icons/pi";
 import SwitchPageButton from "../generalComp/SwitchPageButton";
-import { normalizePage, ROLE_ROUTE_MAP } from "@/lib/roleRoutes";
+import { normalizeRole, ROLE_ROUTE_MAP } from "@/lib/roleRoutes";
 import BrandMark from "../generalComp/BrandMark";
 import ContriboLogo from "../../../public/Ind-Logo-Contribo-4-no-fill.svg";
 import { MdSettingsSuggest } from "react-icons/md";
@@ -16,11 +16,11 @@ import ConsoleSideBarActions from "./ConsoleSideBarActions";
 import AdminSideBarActions from "./AdminSideBarActions";
 import VolunteerSideBarActions from "./VolunteerSideBarActions";
 import { useSession } from "next-auth/react";
-import Link from "next/link";
+import LegalLinks from "./LegalLinks";
 
 function SideBar({ page }: { page: string }) {
   const session = useSession();
-  const currentRole = normalizePage(page);
+  const currentRole = normalizeRole(page);
   return (
     <aside className="w-60 h-full border-r border-slate-200 flex flex-col bg-gray-600 text-2xl z-150">
       <div className="p-6 flex items-center gap-3 text-gray-200">
@@ -73,14 +73,7 @@ function SideBar({ page }: { page: string }) {
         )}
       </nav>
       <BrandMark />
-      <div className="flex p-2 items-center justify-center gap-2 text-[11px] tracking-wide text-slate-400">
-        <Link
-          href="/licenses"
-          className="transition-colors hover:text-slate-300 hover:underline hover:underline-offset-4"
-        >
-          Open-source licences
-        </Link>
-      </div>
+      <LegalLinks className="p-2" />
       <div className="p-4 border-t border-slate-200 ">
         <div className="flex items-center gap-3 p-2 rounded-xl bg-slate-200">
           <div className="flex flex-col items-center justify-center">

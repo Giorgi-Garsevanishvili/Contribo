@@ -68,7 +68,7 @@ function MyHrStats({ userData }: { userData: UserStatsType }) {
     ) ?? {};
 
   return (
-    <div className="bg-gray-700/70 flex-col overflow-hidden items-start shadow md:w-[80%] w-full shadow-white text-white h-auto rounded-md grow flex">
+    <div className="bg-gray-700/70 flex-col p-2 overflow-hidden items-start shadow md:w-[80%] w-full shadow-white text-white h-auto rounded-md grow flex">
       <h3 className="flex w-full items-center justify-center  text-center">
         HR Statistics
       </h3>

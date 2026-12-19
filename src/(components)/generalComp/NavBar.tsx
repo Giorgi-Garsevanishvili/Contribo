@@ -6,7 +6,7 @@ import { useSession } from "next-auth/react";
 
 function NavBar({ page }: { page: string }) {
   const session = useSession();
-  
+
   return (
     <nav className="flex w-svw z-200 md:hidden flex-col mb-2 items-center justify-center p-2">
       <div className="flex items-center justify-between p-4 flex-row shadow-md bg-gray-700/70 w-auto h-15 rounded-lg">
@@ -37,7 +37,7 @@ function NavBar({ page }: { page: string }) {
           <SignOut />
         </div>
       </div>
-      <div className="flex gap-2 items-start justify-center w-fit">
+      <div className="flex gap-2 items-start z-20 justify-center w-fit">
         <SwitchRole page={page} session={session.data} />
       </div>
     </nav>
