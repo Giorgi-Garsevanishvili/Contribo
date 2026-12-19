@@ -8,6 +8,7 @@ import SideBar from "@/(components)/generalComp/SideBar";
 import WelcomeBar from "@/(components)/generalComp/WelcomeBar";
 import MobileBar from "@/(components)/generalComp/MobileBar";
 import NavBar from "@/(components)/generalComp/NavBar";
+import LegalLinks from "@/(components)/generalComp/LegalLinks";
 
 export const metadata: Metadata = {
   title: "Console - Contribo - by Qirvex™",
@@ -30,18 +31,21 @@ export default async function RootLayout({
 }) {
   await requireRole("ADMIN");
   return (
-    <div className="flex w-full grow items-center justify-center transition-all duration-200 flex-col p-0 m-0">
+    <div className="flex w-full grow flex-col items-center justify-center p-0 m-0 transition-all duration-200">
       <ConfirmTab />
       <SideBarToggle sideBar={<SideBar page="ADMIN" />}>
-        <div className="grow w-full flex flex-col justify-center items-center mb-35 md:mb-0 m-0 p-0">
-          <NavBar page="ADMIN" />
-          <WelcomeBar />
-          <main className="flex w-full flex-wrap justify-center m-0 items-center">
-            <CompAlert />
-            {children}
-          </main>
+        <div className="flex h-full min-h-0 w-full flex-col">
+          <div className="min-h-0 flex-1 overflow-y-auto no-scrollbar">
+            <NavBar page="ADMIN" />
+            <WelcomeBar />
+            <main className="flex w-full flex-wrap items-center justify-center">
+              <CompAlert />
+              {children}
+            </main>
+          </div>
+          <LegalLinks className="mb-20 h-7 w-full flex items-center border-t-2 border-slate-300/40 flex-wrap shrink-0 px-4  md:hidden" />
+          <MobileBar page="ADMIN" />
         </div>
-        <MobileBar page="ADMIN" />
       </SideBarToggle>
     </div>
   );

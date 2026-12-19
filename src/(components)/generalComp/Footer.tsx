@@ -1,6 +1,7 @@
 "use client";
 import { useAppInfo } from "@/hooks/useAppInfo";
 import Link from "next/link";
+import LegalLinks from "./LegalLinks";
 
 function Footer() {
   const { releaseName } = useAppInfo();
@@ -40,18 +41,11 @@ function Footer() {
               Giorgi Garsevanishvili
             </Link>
           </p>
-          <div className="mt-1 flex items-center justify-center gap-2 text-[11px] tracking-wide text-slate-500">
-            <Link
-              href="/licenses"
-              className="transition-colors hover:text-slate-300 hover:underline hover:underline-offset-4"
-            >
-              Open-source licences
-            </Link>
-          </div>
           {/* <p className="orbitron text-xs font-medium text-[#7f8c8d] m-1.5 select-none">
           &copy; <span>{date.getFullYear()}</span> All Rights Reserved
-        </p> */}
+          </p> */}
         </div>
+        <LegalLinks className="mt-1" />
       </div>
     </footer>
   );
