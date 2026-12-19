@@ -31,7 +31,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${orbitron.variable}`}>
-      <body className="flex layout-body flex-col w-full min-h-screen">
+      <body className="flex layout-body flex-col w-full min-h-dvh">
         <AuthProvider>
           <Providers>
             <main className="flex grow transition-all duration-200 justify-center items-center flex-col p-0 m-0 w-full min-h-full overflow-auto">
