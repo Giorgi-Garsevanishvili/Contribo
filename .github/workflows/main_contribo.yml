@@ -18,8 +18,8 @@ concurrency:
 
 jobs:
   test:
-    name: tests
-    run-on: ubuntu-latest
+    name: Run tests
+    runs-on: ubuntu-latest
 
     env:
       DATABASE_URL: postgresql://build:build@localhost:5432/build
@@ -113,7 +113,10 @@ jobs:
           grep -qE '\.next/static/' contents.txt
           grep -qE '\.next/server/' contents.txt
 
-          ! grep -qE '(^| )\.env' contents.txt
+          if grep -qE '(^| )\.env' package-files.txt; then
+            echo "Unexpected .env file found in deployment package"
+            exit 1
+          fi
 
           echo "--- Prisma files in package ---"
           grep -Ei 'prisma|query_engine' contents.txt | head -20 || true
@@ -156,47 +159,47 @@ jobs:
           INITIAL_USER_EMAIL: ${{ secrets.INITIAL_USER_EMAIL }}
 
   deploy:
-  name: Deploy to Azure
-  runs-on: ubuntu-latest
-  needs:
-    - build
-    - database
+    name: Deploy to Azure
+    runs-on: ubuntu-latest
+    needs:
+      - build
+      - database
 
-  permissions:
-    contents: read
-    id-token: write
+    permissions:
+      contents: read
+      id-token: write
 
-  steps:
-    - name: Download standalone package
-      uses: actions/download-artifact@v4
-      with:
-        name: contribo-production
+    steps:
+      - name: Download standalone package
+        uses: actions/download-artifact@v4
+        with:
+          name: contribo-production
 
-    - name: Azure login
-      uses: azure/login@v2
-      with:
-        client-id: ${{ secrets.AZURE_CLIENT_ID }}
-        tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-        subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Azure login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-    - name: Deploy to Azure Web App
-      uses: azure/webapps-deploy@v3
-      with:
-        app-name: Contribo
-        slot-name: Production
-        package: contribo.zip
+      - name: Deploy to Azure Web App
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: Contribo
+          slot-name: Production
+          package: contribo.zip
 
-    - name: Smoke test
-      run: |
-        set -euo pipefail
+      - name: Smoke test
+        run: |
+          set -euo pipefail
 
-        code=$(curl -s -o /dev/null -w "%{http_code}" \
-          --retry 12 \
-          --retry-delay 15 \
-          --retry-all-errors \
-          --max-time 20 \
-          "${{ vars.APP_URL }}/")
+          code=$(curl -s -o /dev/null -w "%{http_code}" \
+            --retry 12 \
+            --retry-delay 15 \
+            --retry-all-errors \
+            --max-time 20 \
+            "${{ vars.APP_URL }}/")
 
-        echo "HTTP $code"
+          echo "HTTP $code"
 
-        [ "$code" -ge 200 ] && [ "$code" -lt 400 ]
+          [ "$code" -ge 200 ] && [ "$code" -lt 400 ]
