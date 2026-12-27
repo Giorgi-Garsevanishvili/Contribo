@@ -1,6 +1,7 @@
 import { Prisma } from "@/generated/client";
 import { LogicError } from "./logicError";
 import { ZodError } from "zod";
+import { isAuthorizationError } from "../authz/errors";
 
 export function handleError(error: unknown): {
   status: number;
@@ -25,6 +26,13 @@ export function handleError(error: unknown): {
 
   if (error instanceof Error) {
     const status = (error as Error & { status?: number }).status;
+
+    if (isAuthorizationError(error)) {
+      return {
+        status: error.status,
+        message: error.message,
+      };
+    }
 
     if (status === 401 || status === 403) {
       return {
