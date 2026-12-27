@@ -33,9 +33,20 @@ jobs:
 
       - run: npm ci
       - run: npm run third-party
-      - run: npx prisma generate
       - run: npm run test --if-present
       - run: npm run build
+
+      - name: Run database migrations
+        run: npx prisma migrate deploy
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+      - run: npx prisma generate
+
+      - name: Seed database
+        run: npx prisma db seed
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
 
       - name: Assemble standalone package
         run: |
