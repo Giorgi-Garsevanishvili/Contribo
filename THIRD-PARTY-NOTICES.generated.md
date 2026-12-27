@@ -1,6 +1,6 @@
 # Third-Party Notices (generated)
 
-Generated 2026-12-16 from node_modules (575 packages).
+Generated 2026-12-27 from node_modules (601 packages).
 
 ## Contribo
 
@@ -17,7 +17,7 @@ Regenerate after dependency changes:
 
 ## Summary by license
 
-- MIT: 463
+- MIT: 489
 - Apache-2.0: 44
 - ISC: 39
 - BSD-2-Clause: 8
@@ -69,6 +69,7 @@ Regenerate after dependency changes:
 | @eslint/js | 9.39.5 | MIT |
 | @eslint/object-schema | 2.1.7 | Apache-2.0 |
 | @eslint/plugin-kit | 0.4.1 | Apache-2.0 |
+| @hookform/resolvers | 7.0.27 | MIT |
 | @humanfs/core | 0.19.2 | Apache-2.0 |
 | @humanfs/node | 0.16.8 | Apache-2.0 |
 | @humanfs/types | 0.15.0 | Apache-2.0 |
@@ -90,7 +91,7 @@ Regenerate after dependency changes:
 | @nodelib/fs.stat | 2.0.5 | MIT |
 | @nodelib/fs.walk | 1.2.8 | MIT |
 | @nolyfill/is-core-module | 1.0.39 | MIT |
-| @oxc-project/types | 0.153.0 | MIT |
+| @oxc-project/types | 0.164.0 | MIT |
 | @panva/hkdf | 1.2.1 | MIT |
 | @prisma/adapter-pg | 7.10.1 | Apache-2.0 |
 | @prisma/client | 7.10.1 | Apache-2.0 |
@@ -110,15 +111,31 @@ Regenerate after dependency changes:
 | @prisma/studio-core | 0.33.0 | Apache-2.0 |
 | @radix-ui/primitive | 1.1.3 | MIT |
 | @radix-ui/react-compose-refs | 1.1.2 | MIT |
+| @radix-ui/react-compose-refs | 1.1.7 | MIT |
+| @radix-ui/react-context | 1.3.2 | MIT |
+| @radix-ui/react-dialog | 1.3.6 | MIT |
+| @radix-ui/react-dismissable-layer | 1.2.5 | MIT |
+| @radix-ui/react-focus-guards | 1.2.2 | MIT |
+| @radix-ui/react-focus-scope | 1.3.5 | MIT |
+| @radix-ui/react-id | 1.1.7 | MIT |
+| @radix-ui/react-portal | 1.3.1 | MIT |
+| @radix-ui/react-presence | 1.1.15 | MIT |
+| @radix-ui/react-primitive | 2.2.4 | MIT |
 | @radix-ui/react-primitive | 2.1.3 | MIT |
+| @radix-ui/react-slot | 1.5.4 | MIT |
 | @radix-ui/react-slot | 1.2.3 | MIT |
 | @radix-ui/react-toggle | 1.1.10 | MIT |
+| @radix-ui/react-use-callback-ref | 1.1.7 | MIT |
+| @radix-ui/react-use-controllable-state | 1.3.4 | MIT |
 | @radix-ui/react-use-controllable-state | 1.2.2 | MIT |
+| @radix-ui/react-use-effect-event | 0.0.7 | MIT |
 | @radix-ui/react-use-effect-event | 0.0.2 | MIT |
+| @radix-ui/react-use-layout-effect | 1.1.6 | MIT |
 | @radix-ui/react-use-layout-effect | 1.1.1 | MIT |
+| @radix-ui/utils | 0.0.6 | MIT |
 | @reduxjs/toolkit | 2.11.2 | MIT |
-| @rolldown/binding-darwin-arm64 | 1.2.13 | MIT |
-| @rolldown/pluginutils | 1.0.1 | MIT |
+| @rolldown/binding-darwin-arm64 | 1.6.0 | MIT |
+| @rolldown/pluginutils | 1.1.2 | MIT |
 | @rtsao/scc | 1.1.0 | MIT |
 | @standard-schema/spec | 1.1.0 | MIT |
 | @standard-schema/utils | 0.3.0 | MIT |
@@ -127,6 +144,9 @@ Regenerate after dependency changes:
 | @tailwindcss/oxide | 4.2.4 | MIT |
 | @tailwindcss/oxide-darwin-arm64 | 4.2.4 | MIT |
 | @tailwindcss/postcss | 4.2.4 | MIT |
+| @tanstack/eslint-plugin-query | 5.108.9 | MIT |
+| @tanstack/query-core | 5.108.9 | MIT |
+| @tanstack/react-query | 5.108.9 | MIT |
 | @types/chai | 5.2.3 | MIT |
 | @types/d3-array | 3.0.3 | MIT |
 | @types/d3-color | 3.1.0 | MIT |
@@ -172,13 +192,13 @@ Regenerate after dependency changes:
 | @visx/scale | 4.0.1-alpha.0 | MIT |
 | @visx/shape | 4.0.1-alpha.0 | MIT |
 | @visx/vendor | 4.0.0-alpha.0 | MIT and ISC |
-| @vitest/mocker | 5.0.4 | MIT |
-| @vitest/spy | 5.0.4 | MIT |
+| @vitest/mocker | 5.1.2 | MIT |
+| @vitest/spy | 5.1.2 | MIT |
 | acorn | 8.16.0 | MIT |
 | acorn-jsx | 5.3.2 | MIT |
 | agent-base | 6.0.2 | MIT |
+| ajv | 6.15.0 | MIT |
 | ajv | 8.20.0 | MIT |
-| ajv | 6.14.0 | MIT |
 | ansi-styles | 4.3.0 | MIT |
 | argparse | 2.0.1 | Python-2.0 |
 | aria-query | 5.3.2 | Apache-2.0 |
@@ -198,7 +218,7 @@ Regenerate after dependency changes:
 | available-typed-arrays | 1.0.7 | MIT |
 | aws-ssl-profiles | 1.1.2 | MIT |
 | axe-core | 4.11.1 | MPL-2.0 ⚠️ REVIEW |
-| axios | 1.21.1 | MIT |
+| axios | 1.23.0 | MIT |
 | axobject-query | 4.1.0 | Apache-2.0 |
 | balanced-match | 4.0.4 | MIT |
 | balanced-match | 1.0.2 | MIT |
@@ -258,6 +278,7 @@ Regenerate after dependency changes:
 | delayed-stream | 1.0.0 | MIT |
 | destr | 2.0.5 | MIT |
 | detect-libc | 2.1.2 | Apache-2.0 |
+| detect-node-es | 1.1.0 | MIT |
 | doctrine | 2.1.0 | Apache-2.0 |
 | dotenv | 17.4.2 | BSD-2-Clause |
 | dunder-proto | 1.0.1 | MIT |
@@ -331,6 +352,7 @@ Regenerate after dependency changes:
 | generator-function | 2.0.1 | MIT |
 | gensync | 1.0.0-beta.2 | MIT |
 | get-intrinsic | 1.3.0 | MIT |
+| get-nonce | 1.0.1 | MIT |
 | get-port-please | 3.2.0 | MIT |
 | get-proto | 1.0.1 | MIT |
 | get-symbol-description | 1.1.0 | MIT |
@@ -399,8 +421,8 @@ Regenerate after dependency changes:
 | js-yaml | 4.3.2 | MIT |
 | jsesc | 3.1.0 | MIT |
 | json-buffer | 3.0.1 | MIT |
-| json-schema-traverse | 1.0.0 | MIT |
 | json-schema-traverse | 0.4.1 | MIT |
+| json-schema-traverse | 1.0.0 | MIT |
 | json-stable-stringify-without-jsonify | 1.0.1 | MIT |
 | json5 | 2.2.3 | MIT |
 | json5 | 1.0.2 | MIT |
@@ -432,7 +454,7 @@ Regenerate after dependency changes:
 | lru-cache | 5.1.1 | ISC |
 | lru.min | 1.1.5 | MIT |
 | lucide-react | 0.575.0 | ISC |
-| magic-string | 1.4.3 | MIT |
+| magic-string | 1.5.3 | MIT |
 | magic-string | 0.30.21 | MIT |
 | math-intrinsics | 1.1.0 | MIT |
 | merge2 | 1.4.1 | MIT |
@@ -443,8 +465,7 @@ Regenerate after dependency changes:
 | minimatch | 3.1.5 | ISC |
 | minimist | 1.2.8 | MIT |
 | ms | 2.1.3 | MIT |
-| mysql2 | 3.24.4 | MIT |
-| named-placeholders | 1.1.6 | MIT |
+| mysql2 | 3.27.0 | MIT |
 | nanoid | 3.3.20 | MIT |
 | napi-postinstall | 0.3.4 | MIT |
 | natural-compare | 1.4.0 | MIT |
@@ -488,7 +509,7 @@ Regenerate after dependency changes:
 | pkg-types | 2.4.0 | MIT |
 | possible-typed-array-names | 1.1.0 | MIT |
 | postcss | 8.5.23 | MIT |
-| postcss | 8.5.30 | MIT |
+| postcss | 8.5.35 | MIT |
 | postcss-value-parser | 4.2.0 | MIT |
 | postgres | 3.4.7 | Unlicense |
 | postgres-array | 2.0.0 | MIT |
@@ -502,16 +523,19 @@ Regenerate after dependency changes:
 | prisma | 7.10.1 | Apache-2.0 |
 | prop-types | 15.8.1 | MIT |
 | proper-lockfile | 4.1.2 | MIT |
-| proxy-from-env | 2.1.0 | MIT |
 | punycode | 2.3.1 | MIT |
 | pure-rand | 6.1.0 | MIT |
 | queue-microtask | 1.2.3 | MIT |
 | rc9 | 3.1.0 | MIT |
 | react | 19.3.0 | MIT |
 | react-dom | 19.2.4 | MIT |
+| react-hook-form | 7.94.0 | MIT |
 | react-icons | 5.6.0 | MIT |
 | react-is | 16.13.1 | MIT |
 | react-redux | 9.2.0 | MIT |
+| react-remove-scroll | 2.7.2 | MIT |
+| react-remove-scroll-bar | 2.3.9 | MIT |
+| react-style-singleton | 2.2.3 | MIT |
 | react-useanimations | 2.10.0 | MIT |
 | readdirp | 5.1.1 | MIT |
 | redux | 5.0.1 | MIT |
@@ -529,7 +553,7 @@ Regenerate after dependency changes:
 | retry | 0.12.0 | MIT |
 | reusify | 1.1.0 | MIT |
 | robust-predicates | 3.0.3 | Unlicense |
-| rolldown | 1.2.13 | MIT |
+| rolldown | 1.6.0 | MIT |
 | run-parallel | 1.2.0 | MIT |
 | safe-array-concat | 1.1.3 | MIT |
 | safe-buffer | 5.2.1 | MIT |
@@ -553,7 +577,7 @@ Regenerate after dependency changes:
 | side-channel-weakmap | 1.0.2 | MIT |
 | signal-exit | 3.0.7 | ISC |
 | signal-exit | 4.1.0 | ISC |
-| source-map-js | 1.2.2 | BSD-3-Clause |
+| source-map-js | 1.3.0 | BSD-3-Clause |
 | split2 | 4.2.0 | ISC |
 | sql-escaper | 1.10.1 | MIT |
 | stable-hash | 0.0.5 | MIT |
@@ -574,7 +598,7 @@ Regenerate after dependency changes:
 | tailwind-merge | 3.5.0 | MIT |
 | tailwindcss | 4.2.4 | MIT |
 | tapable | 2.3.3 | MIT |
-| tinybench | 6.2.2 | MIT |
+| tinybench | 6.2.6 | MIT |
 | tinyexec | 1.3.1 | MIT |
 | tinyglobby | 0.2.17 | MIT |
 | to-regex-range | 5.0.1 | MIT |
@@ -595,10 +619,12 @@ Regenerate after dependency changes:
 | unrs-resolver | 1.11.1 | MIT |
 | update-browserslist-db | 1.3.4 | MIT |
 | uri-js | 4.4.1 | BSD-2-Clause |
+| use-callback-ref | 1.3.3 | MIT |
+| use-sidecar | 1.1.3 | MIT |
 | use-sync-external-store | 1.6.0 | MIT |
 | valibot | 1.4.2 | MIT |
-| vite | 8.3.4 | MIT |
-| vitest | 5.0.4 | MIT |
+| vite | 8.4.6 | MIT |
+| vitest | 5.1.2 | MIT |
 | which | 2.0.2 | ISC |
 | which-boxed-primitive | 1.1.1 | MIT |
 | which-builtin-type | 1.2.1 | MIT |
