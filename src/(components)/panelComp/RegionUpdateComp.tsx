@@ -1,9 +1,8 @@
 import { RegionStatus } from "@/generated/enums";
 
-
 type RegionDataUpdateType = {
   name?: string;
-  email?: string;
+  email?: string | null;
   phone?: string;
   address?: string;
   description?: string;

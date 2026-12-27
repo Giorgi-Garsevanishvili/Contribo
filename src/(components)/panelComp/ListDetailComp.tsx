@@ -100,6 +100,8 @@ function ListDetailComp({ type, data }: ListDetailCompProps) {
                   {data.logo && data.logo.length > 5 ? (
                     <Image
                       priority
+                      width={50}
+                      height={50}
                       src={data.logo?.trim()}
                       alt="Section Logo"
                       className="rounded-2xl w-auto h-20"

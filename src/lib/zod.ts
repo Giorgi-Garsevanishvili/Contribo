@@ -37,9 +37,9 @@ export const UserUpdateInput = z
 
 export const RegionDataInput = z
   .object({
-    name: z.string().toUpperCase(),
+    name: z.string().toUpperCase().nonempty(),
     logo: z.string().optional(),
-    email: z.email().optional(),
+    email: z.email().nullable().optional(),
     phone: z.string().optional(),
     description: z.string().optional(),
     address: z.string().optional(),
@@ -51,6 +51,10 @@ export const RegionDataInput = z
 export const RegionDataUpdate = RegionDataInput.partial({
   name: true,
 });
+
+export const RegionDataUpdateAdmin = RegionDataInput.omit({
+  status: true,
+}).partial();
 
 // Allowed User Schema
 export const AllowedUserCreate = z
