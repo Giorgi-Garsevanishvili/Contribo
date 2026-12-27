@@ -38,7 +38,7 @@ export default async function RootLayout({
           <div className="min-h-0 flex-1 overflow-y-auto no-scrollbar">
             <NavBar page="ADMIN" />
             <WelcomeBar />
-            <main className="flex w-full flex-wrap items-center justify-center">
+            <main className="flex w-full p-2 flex-wrap items-center justify-center">
               <CompAlert />
               {children}
             </main>
