@@ -3,7 +3,7 @@ import { INITIAL_REGION_DATA, INITIAL_USER_ROLE } from "./seederData";
 import { color } from "./seedHelpers";
 
 export const seedUser = async () => {
-  const email = process.env.INITIAL_USER_EMAIL?.trim();
+  const email = process.env.INITIAL_USER_EMAIL?.trim().toLowerCase();
 
   if (!email) {
     throw new Error("INITIAL_USER_EMAIL is not set in .env!");

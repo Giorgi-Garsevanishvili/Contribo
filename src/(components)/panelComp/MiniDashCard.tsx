@@ -169,17 +169,25 @@ function MiniDashCard<U extends UserAddType | DataAddType>({
   }, [fetchData]);
 
   const DataDef =
-    type === "regions" ? regions : type === "roles" ? roles : data;
+    type === "regions" && regions && regions.length > 0
+      ? regions
+      : type === "roles" && roles && roles.length > 0
+        ? roles
+        : data && data.length > 0
+          ? data
+          : null;
 
-  const filteredData = DataDef.filter((item) => {
-    const value = item[searchKey as keyof typeof item];
+  const filteredData =
+    DataDef !== null &&
+    DataDef.filter((item) => {
+      const value = item[searchKey as keyof typeof item];
 
-    if (typeof value !== "string") return false;
+      if (typeof value !== "string") return false;
 
-    return searchTerm === ""
-      ? true
-      : value.toLowerCase().includes(searchTerm.toLowerCase());
-  });
+      return searchTerm === ""
+        ? true
+        : value.toLowerCase().includes(searchTerm.toLowerCase());
+    });
 
   return (
     <div className="flex flex-col items-center m-0.5 justify-center">

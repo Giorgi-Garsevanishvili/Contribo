@@ -90,6 +90,8 @@ npx prisma migrate dev
 
 Seed the development database:
 
+- **FOR AZURE VNET VERSION SEED** see: [VNET VERSION SEED](docs/AZURE_APP_SERVICE_SSH_SEEDING.md)
+
 ```bash
 npx prisma db seed
 ```

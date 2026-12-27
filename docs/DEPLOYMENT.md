@@ -75,7 +75,7 @@ From the repository root:
 
 ```bash
 npm ci
-run: node scripts/generate-third-party-notices.mjs
+npm run third-party
 npx prisma generate
 npm run build
 ```
@@ -152,6 +152,8 @@ The following is an example of a deployment using separate Azure resources:
 
 - **Azure App Service:** hosts the Next.js application.
 - **Azure Database for PostgreSQL Flexible Server:** hosts the PostgreSQL database.
+
+- **AZURE VNet Version Seeding** see: [Azure App Service SSH (Vnet)](AZURE_APP_SERVICE_SSH_SEEDING.md)
 
 An example Contribo environment previously considered uses a Linux App Service with Node.js 24 and a PostgreSQL Flexible Server. Choose the App Service plan, database compute tier, storage, availability, and region according to the organisation's expected usage and budget; the example is not a minimum production sizing recommendation.
 

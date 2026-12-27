@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { DefaultSystemValuesUpdate } from "@/lib/zod";
 import z from "zod";
 import { Context } from "@/types/general-types";
+import { POSITION_NAMES } from "@/lib/authz/position-presets";
 
 export const GET = async (_req: NextRequest, context: Context) => {
   try {
@@ -21,7 +22,7 @@ export const GET = async (_req: NextRequest, context: Context) => {
     if (!data) {
       return NextResponse.json(
         { data, message: `Position with id: ${id}, not found` },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
@@ -49,14 +50,14 @@ export const PUT = async (req: NextRequest, context: Context) => {
     if (!body || !Object.keys(body).length) {
       return NextResponse.json(
         { message: "Fields must be provided" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     if (!body.name) {
       return NextResponse.json(
         { message: "name must be provided" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -68,13 +69,13 @@ export const PUT = async (req: NextRequest, context: Context) => {
     if (!updatedPosition) {
       return NextResponse.json(
         { message: "something went wrong" },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
     return NextResponse.json(
       { message: `Position Updated as: ${updatedPosition.name}` },
-      { status: 200 }
+      { status: 200 },
     );
   } catch (error) {
     const { status, message } = handleError(error);
@@ -89,6 +90,25 @@ export const DELETE = async (_req: NextRequest, context: Context) => {
 
     if (!id) {
       return NextResponse.json({ message: "Id is missing" }, { status: 400 });
+    }
+
+    const positionData = await prisma.position.findUnique({
+      where: { id },
+      select: { name: true },
+    });
+
+    const declinedDeletion = Object.values(POSITION_NAMES);
+
+    if (
+      positionData &&
+      declinedDeletion.includes(
+        positionData.name as (typeof declinedDeletion)[number],
+      )
+    ) {
+      return NextResponse.json(
+        { message: "Default value declined to delete" },
+        { status: 500 },
+      );
     }
 
     const deletedPosition = await prisma.position.delete({ where: { id } });

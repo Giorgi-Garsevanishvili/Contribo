@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build --turbopack && npm run copy:standalone-assets",
-    "copy:standalone-assets": "mkdir -p .next/standalone/.next/static && cp -a .next/static/. .next/standalone/.next/static/ && if [ -d public ]; then cp -a public .next/standalone/public; fi",
+    "build:seed": "esbuild prisma/seed.ts --bundle --platform=node --format=esm --target=node24 --alias:@=./src --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\" --outfile=.next/standalone/seed.mjs",
+    "seed:standalone": "node .next/standalone/seed.mjs",
     "start": "node .next/standalone/server.js",
     "lint": "eslint",
     "test": "vitest",
@@ -53,6 +54,7 @@
     "@types/react-dom": "^19",
     "autoprefixer": "^10.4.27",
     "dotenv": "^17.3.1",
+    "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.6",
     "postcss": "^8.5.10",
