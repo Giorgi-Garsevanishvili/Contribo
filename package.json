@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "copy:standalone-assets": "mkdir -p .next/standalone/.next/static && cp -a .next/static/. .next/standalone/.next/static/ && if [ -d public ]; then cp -a public .next/standalone/public; fi",
-    "build": "next build --turbopack && npm run copy:standalone-assets",
+    "build": "next build --turbopack && npm run copy:standalone-assets && npm run build:seed",
     "build:seed": "esbuild prisma/seed.ts --bundle --platform=node --format=esm --target=node24 --alias:@=./src --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\" --outfile=.next/standalone/seed.mjs",
     "seed:standalone": "node .next/standalone/seed.mjs",
     "start": "node .next/standalone/server.js",
