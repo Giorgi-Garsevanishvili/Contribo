@@ -14,7 +14,7 @@ export const GET = async (_req: NextRequest, context: Context) => {
     if (!id) {
       return NextResponse.json(
         { message: "Region ID is missing" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -25,7 +25,7 @@ export const GET = async (_req: NextRequest, context: Context) => {
     if (!data) {
       return NextResponse.json(
         { data, message: `Region with id: ${id}, not found.` },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
@@ -43,7 +43,7 @@ export const PUT = async (req: NextRequest, context: Context) => {
     if (!id) {
       return NextResponse.json(
         { message: "Region ID is missing" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -53,7 +53,7 @@ export const PUT = async (req: NextRequest, context: Context) => {
     if (!body || !Object.keys(body).length) {
       return NextResponse.json(
         { message: "At least one field must be provided to update." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -61,7 +61,7 @@ export const PUT = async (req: NextRequest, context: Context) => {
     if (!existingRegion) {
       return NextResponse.json(
         { message: `Region with id: ${id}, not found.` },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
@@ -72,7 +72,7 @@ export const PUT = async (req: NextRequest, context: Context) => {
     if (!isChanged) {
       return NextResponse.json(
         { message: `No Changes Detected, update skipped.` },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -83,7 +83,7 @@ export const PUT = async (req: NextRequest, context: Context) => {
 
     return NextResponse.json(
       { message: `Region: ${region.name} updated successfully`, data: region },
-      { status: 200 }
+      { status: 200 },
     );
   } catch (error) {
     const { status, message } = handleError(error);
@@ -98,20 +98,40 @@ export const DELETE = async (_req: NextRequest, context: Context) => {
     if (!id) {
       return NextResponse.json(
         { message: "Region ID is missing" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
-    const deletedRegion = await prisma.region.delete({
-      where: { id },
+    const result = await prisma.$transaction(async (tx) => {
+      const count = await tx.region.count();
+
+      if (count === 1) {
+        return { canDelete: false, deletedData: null };
+      }
+
+      const deletedData = await tx.region.delete({
+        where: { id },
+      });
+
+      return { canDelete: true, deletedData };
     });
+
+    if (!result.canDelete) {
+      return NextResponse.json(
+        {
+          message: "You cannot delete. At least one region must be present.",
+          data: null,
+        },
+        { status: 400 },
+      );
+    }
 
     return NextResponse.json(
       {
-        message: `Region: ${deletedRegion.name}, deleted successfully`,
-        data: deletedRegion,
+        message: `Region: ${result.deletedData?.name}, deleted successfully`,
+        data: result.deletedData,
       },
-      { status: 200 }
+      { status: 200 },
     );
   } catch (error) {
     const { status, message } = handleError(error);

@@ -1,6 +1,6 @@
 # Third-Party Notices (generated)
 
-Generated 2026-12-27 from node_modules (601 packages).
+Generated 2026-12-27 from node_modules (603 packages).
 
 ## Contribo
 
@@ -17,7 +17,7 @@ Regenerate after dependency changes:
 
 ## Summary by license
 
-- MIT: 489
+- MIT: 491
 - Apache-2.0: 44
 - ISC: 39
 - BSD-2-Clause: 8
@@ -59,7 +59,8 @@ Regenerate after dependency changes:
 | @electric-sql/pglite | 0.4.3 | Apache-2.0 |
 | @electric-sql/pglite-socket | 0.1.3 | Apache-2.0 |
 | @electric-sql/pglite-tools | 0.3.3 | Apache-2.0 |
-| @esbuild/darwin-arm64 | 0.27.2 | MIT |
+| @esbuild/darwin-arm64 | 0.28.2 | MIT |
+| @esbuild/darwin-arm64 | 0.27.7 | MIT |
 | @eslint-community/eslint-utils | 4.9.1 | MIT |
 | @eslint-community/regexpp | 4.12.2 | MIT |
 | @eslint/config-array | 0.21.2 | Apache-2.0 |
@@ -299,7 +300,8 @@ Regenerate after dependency changes:
 | es-set-tostringtag | 2.1.0 | MIT |
 | es-shim-unscopables | 1.1.0 | MIT |
 | es-to-primitive | 1.3.0 | MIT |
-| esbuild | 0.27.2 | MIT |
+| esbuild | 0.28.2 | MIT |
+| esbuild | 0.27.7 | MIT |
 | escalade | 3.2.0 | MIT |
 | escape-string-regexp | 4.0.0 | MIT |
 | eslint | 9.39.5 | MIT |
