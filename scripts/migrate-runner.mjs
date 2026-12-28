@@ -7,14 +7,14 @@ const MIGRATIONS = [];
 const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) {
   console.error("DATABASE_URL is not set");
-  process.exit();
+  process.exit(1);
 }
 
 const ssl = databaseUrl.includes("sslmode=require")
   ? { rejectUnauthorized: false }
   : undefined;
 
-const client = new pg.Client({ connectionString: databaseUrl }, ssl);
+const client = new pg.Client({ connectionString: databaseUrl, ssl });
 
 async function main() {
   await client.connect();
@@ -22,7 +22,7 @@ async function main() {
   // Serialize migration runs across app instances / SSH sessions.
 
   await client.query(
-    "SELECT pg_advisory_lock(hashtext('contribo-migrations'))",
+    "SELECT pg_advisory_unlock(hashtext('contribo-migrations'))",
   );
 
   try {
@@ -43,7 +43,7 @@ async function main() {
     const { rows: appliedRows } = await client.query(`
         SELECT "migration_name", "checksum", "finished_at", "rolled_back_at"
         FROM "_prisma_migrations"
-        ORDER BY "started_at" ABC
+        ORDER BY "started_at" ASC
         `);
 
     const applied = new Map();
@@ -117,7 +117,7 @@ async function main() {
     );
   } finally {
     await client.query(
-      "SELECT pg_advisory_lock(hashtext(contribo-migrations))",
+      "SELECT pg_advisory_lock(hashtext('contribo-migrations'))",
     );
   }
 }

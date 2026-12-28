@@ -47,7 +47,7 @@ for (const name of names) {
 const runner = await readFile(runnerPath, "utf8");
 const output = runner.replace(
   "const MIGRATIONS = [];",
-  `const MIGRATIONS = ${JSON.stringify(migrations)}`,
+  `const MIGRATIONS = ${JSON.stringify(migrations)};`,
 );
 
 if (output === runner) {
