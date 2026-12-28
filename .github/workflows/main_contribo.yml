@@ -111,6 +111,11 @@ jobs:
             exit 1
           }
 
+          test -f .next/standalone/migrate.mjs || {
+            echo "migrate.mjs missing"
+            exit 1
+          }
+
           cd .next/standalone
           zip -qr "$GITHUB_WORKSPACE/contribo.zip" .
 
@@ -122,6 +127,7 @@ jobs:
 
           grep -qE ' server\.js$' contents.txt
           grep -qE ' seed\.mjs$' contents.txt
+          grep -qE ' migrate\.mjs$' contents.txt
           grep -qE '\.next/static/' contents.txt
           grep -qE '\.next/server/' contents.txt
 
