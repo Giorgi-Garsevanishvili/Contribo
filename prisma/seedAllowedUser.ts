@@ -15,7 +15,7 @@ export const seedUser = async () => {
 
   const user = await prisma.allowedUser.upsert({
     where: { email },
-    update: { region: { connect: { name: INITIAL_REGION_DATA[0].name } } },
+    update: {},
     create: {
       email,
       region: { connect: { name: INITIAL_REGION_DATA[0].name } },
