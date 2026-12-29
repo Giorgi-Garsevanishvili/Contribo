@@ -22,7 +22,7 @@ async function main() {
   // Serialize migration runs across app instances / SSH sessions.
 
   await client.query(
-    "SELECT pg_advisory_unlock(hashtext('contribo-migrations'))",
+    "SELECT pg_advisory_lock(hashtext('contribo-migrations'))",
   );
 
   try {
@@ -117,7 +117,7 @@ async function main() {
     );
   } finally {
     await client.query(
-      "SELECT pg_advisory_lock(hashtext('contribo-migrations'))",
+      "SELECT pg_advisory_unlock(hashtext('contribo-migrations'))",
     );
   }
 }
